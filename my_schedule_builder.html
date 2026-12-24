@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>My Schedule Builder</title>
+<style>
+:root{--bg:#f3f5fa;--panel:#fff;--ink:#202638;--muted:#778096;--line:#e5e8f0;--soft:#f7f8fc;--accent:#6574e8;--shadow:0 5px 22px #2026380c}
+body.dark{--bg:#111521;--panel:#1b2232;--ink:#edf0fa;--muted:#a0a9bd;--line:#30394d;--soft:#222b3e;--accent:#8792ff;--shadow:0 5px 22px #0003}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;transition:.18s}
+header{display:flex;justify-content:space-between;align-items:center;padding:17px 24px;background:var(--panel);border-bottom:1px solid var(--line);gap:12px}
+.brand{font-size:19px;font-weight:800}.brand span{color:var(--accent)}
+button{border:1px solid transparent;border-radius:9px;padding:10px 14px;font:inherit;font-weight:650;cursor:pointer;transition:background .18s,border-color .18s,box-shadow .18s,transform .18s}
+button:hover{transform:translateY(-1px)}
+.primary{background:linear-gradient(135deg,#7957e8,#a34fe0);color:#fff;border-color:#a98bff;box-shadow:0 0 0 1px #9867ff33,0 0 15px #895cff35}
+.primary:hover{box-shadow:0 0 0 1px #b89aff66,0 0 20px #895cff65}
+.secondary{background:color-mix(in srgb,#8b5cf6 8%,var(--panel));color:var(--ink);border:1px solid color-mix(in srgb,#a78bfa 48%,var(--line));box-shadow:inset 0 0 12px #8b5cf610,0 0 10px #8b5cf610}
+.secondary:hover{background:color-mix(in srgb,#8b5cf6 15%,var(--panel));border-color:#a78bfa;box-shadow:0 0 13px #8b5cf630}
+.danger{background:color-mix(in srgb,#fb536b 10%,var(--panel));color:#ff8294;border:1px solid #fb536b75;box-shadow:0 0 12px #fb536b18}
+#scheduleTab{--tab-neon:#55a9ff}
+#studyTab{--tab-neon:#39d6ad}
+#analysisTab{--tab-neon:#a879ff}
+.tab{border-color:color-mix(in srgb,var(--tab-neon,#a879ff) 42%,var(--line));background:color-mix(in srgb,var(--tab-neon,#a879ff) 7%,var(--panel));box-shadow:inset 0 0 12px color-mix(in srgb,var(--tab-neon,#a879ff) 8%,transparent),0 0 10px color-mix(in srgb,var(--tab-neon,#a879ff) 10%,transparent)}
+.tab.active{background:color-mix(in srgb,var(--tab-neon,#a879ff) 19%,var(--panel));color:var(--tab-neon,#c5aaff);border-color:var(--tab-neon,#a879ff);box-shadow:inset 0 0 14px color-mix(in srgb,var(--tab-neon,#a879ff) 12%,transparent),0 0 15px color-mix(in srgb,var(--tab-neon,#a879ff) 28%,transparent)}
+main{max-width:1500px;margin:auto;padding:23px}.topline{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:17px}
+h1{font-size:25px;margin:0 0 4px;letter-spacing:-.6px}.sub,.muted{color:var(--muted)}.actions,.tabs{display:flex;gap:8px;flex-wrap:wrap}
+.tabs{margin-bottom:15px}.tabs .tab.active{background:color-mix(in srgb,var(--tab-neon,#a879ff) 22%,var(--panel));color:var(--tab-neon,#d9caff);border-color:var(--tab-neon,#a879ff);box-shadow:inset 0 0 18px color-mix(in srgb,var(--tab-neon,#a879ff) 18%,transparent),0 0 7px color-mix(in srgb,var(--tab-neon,#a879ff) 65%,transparent),0 0 20px color-mix(in srgb,var(--tab-neon,#a879ff) 38%,transparent)}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);overflow:hidden}
+#schedule{min-width:900px;display:grid;grid-template-columns:70px repeat(7,minmax(110px,1fr))}.schedule-wrap{overflow:auto}
+.cell{border-right:1px solid var(--line);border-bottom:1px solid var(--line);min-height:42px;position:relative;padding:3px}
+.dayhead{height:48px;background:var(--soft);display:flex;align-items:center;justify-content:center;font-weight:750;color:var(--muted);position:sticky;top:0;z-index:2}
+.timehead{background:var(--soft);color:var(--muted);font-size:11px;text-align:center;padding-top:6px;min-height:42px}
+.timehead.hour-label{font-weight:700;color:var(--muted);padding-top:7px}
+.timehead.half-hour-mark{padding:0;border-bottom-color:transparent;position:relative}
+.timehead.half-hour-mark:after{content:"";position:absolute;left:28%;right:28%;top:0;border-top:1px solid color-mix(in srgb,var(--muted) 7%,transparent)}
+.slot.half-hour-row{border-top:1px solid color-mix(in srgb,var(--muted) 7%,transparent)}
+.slot.hour-row{border-top:2px solid color-mix(in srgb,var(--muted) 48%,var(--line))}
+
+.slot{cursor:pointer;background:var(--panel)}.slot:hover{background:var(--soft)}
+.slot{overflow:visible}
+.event{position:absolute;z-index:4;left:3px;right:3px;top:2px;border-radius:9px;padding:5px 7px;overflow:hidden;font-size:10px;line-height:1.22;border:1px solid color-mix(in srgb,var(--event-color) 95%,white);border-left:4px solid var(--event-color);background:color-mix(in srgb,var(--event-color) 24%,#111827);color:#f5f5ff;cursor:pointer;box-shadow:inset 0 0 9px color-mix(in srgb,var(--event-color) 10%,transparent),0 0 3px color-mix(in srgb,var(--event-color) 42%,transparent),0 0 7px color-mix(in srgb,var(--event-color) 22%,transparent);transition:filter .16s,box-shadow .16s,border-color .16s}
+.event:hover{filter:brightness(1.08);border-color:color-mix(in srgb,var(--event-color) 68%,white);box-shadow:inset 0 0 11px color-mix(in srgb,var(--event-color) 13%,transparent),0 0 4px color-mix(in srgb,var(--event-color) 55%,transparent),0 0 10px color-mix(in srgb,var(--event-color) 30%,transparent)}
+.event-heading{display:flex;align-items:center;gap:5px;min-width:0;font-size:11px;font-weight:750;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 0 3px color-mix(in srgb,var(--event-color) 28%,transparent)}
+.event-icon{flex:0 0 auto;font-size:12px}
+.event-name{overflow:hidden;text-overflow:ellipsis}
+.event-time{display:block;margin-top:2px;color:#dce3ff;font-size:10px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.event-category{display:block;margin-top:1px;color:color-mix(in srgb,var(--event-color) 62%,white);font-size:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 0 3px color-mix(in srgb,var(--event-color) 25%,transparent)}
+.event-main{display:block;color:#ffe08a;font-size:9px;margin-top:2px}
+body:not(.dark) .event{background:color-mix(in srgb,var(--event-color) 15%,#fff);color:#202638}
+body:not(.dark) .event-time{color:#4c5870}
+body:not(.dark) .event-category{color:color-mix(in srgb,var(--event-color) 75%,#263044)}
+.legend{display:flex;gap:12px;flex-wrap:wrap;padding:12px 15px;color:var(--muted);font-size:12px}
+.note{font-size:12px;color:var(--muted);margin-top:12px}
+.hidden{display:none!important}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:15px}
+.metric{padding:17px;background:var(--panel);border:1px solid var(--line);border-radius:13px;box-shadow:var(--shadow)}.metric .num{font-size:26px;font-weight:800;margin-top:5px}#freeHours{color:#39d6ad;text-shadow:0 0 13px #39d6ad35}.cards .metric:nth-child(2){border-color:#39d6ad55;box-shadow:inset 0 0 18px #39d6ad0a,0 0 12px #39d6ad12}
+.analysis-layout{display:grid;grid-template-columns:1.2fr 1fr;gap:14px}.section{padding:17px}.section h2{font-size:17px;margin:0 0 14px}
+.barrow{display:grid;grid-template-columns:minmax(90px,1fr) 2fr 65px;gap:10px;align-items:center;margin:13px 0}
+.track{height:10px;border-radius:20px;background:var(--soft);overflow:hidden}.fill{height:100%;border-radius:20px;background:var(--accent)}
+.activity-row{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.breakdown-panel{padding:18px;background:var(--panel)}
+.breakdown-row{background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:11px 12px;margin:10px 0}
+.breakdown-top{display:flex;justify-content:space-between;align-items:center;gap:10px;font-weight:700}
+.breakdown-name{display:flex;align-items:center;gap:9px;min-width:0}
+.breakdown-value{white-space:nowrap;font-variant-numeric:tabular-nums}
+.breakdown-value em{font-style:normal;color:var(--accent);margin-left:5px}
+.breakdown-track{height:5px;border-radius:10px;background:var(--line);overflow:hidden;margin-top:9px}
+.breakdown-fill{height:100%;border-radius:10px}
+.category-icon{width:25px;height:25px;display:inline-flex;align-items:center;justify-content:center;border-radius:7px;background:var(--line);font-size:15px}
+.month-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.chart-legend{display:flex;gap:16px;flex-wrap:wrap;color:var(--muted);font-size:12px;margin:8px 0}
+.chart-legend span{display:inline-flex;align-items:center;gap:6px}
+.chart-legend i{display:inline-block;width:9px;height:9px;border-radius:50%}
+.chart-scroll{width:100%;overflow-x:auto;padding:8px 0}
+.chart-scroll svg{display:block;max-width:none}
+.monthly-day-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:8px;margin-top:12px}
+.day-stat{background:var(--soft);border:1px solid var(--line);border-radius:9px;padding:9px;font-size:12px}
+.day-stat strong{display:block;font-size:13px;margin-bottom:3px}
+.study-entry{display:grid;grid-template-columns:1fr 1fr auto;gap:12px;align-items:end}
+.study-entry .field{margin:0}
+.study-entry button{height:40px}
+.study-summary{display:flex;gap:12px;flex-wrap:wrap;margin-top:12px}
+.study-summary .metric{flex:1;min-width:140px}
+@media(max-width:700px){.study-entry{grid-template-columns:1fr}.study-entry button{width:100%}.month-toolbar{align-items:flex-start}}
+
+.backdrop{position:fixed;inset:0;background:#0009;display:none;align-items:center;justify-content:center;padding:15px;z-index:10}.backdrop.open{display:flex}
+.modal{width:min(460px,100%);background:var(--panel);color:var(--ink);border-radius:15px;padding:21px;box-shadow:0 20px 60px #0005;max-height:94vh;overflow:auto}
+.modal h2{margin:0 0 15px}.field{margin:12px 0}.field label{display:block;font-weight:650;margin-bottom:6px;color:var(--muted)}
+input,select,textarea{width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--soft);color:var(--ink);font:inherit}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.checkline{display:flex;align-items:center;gap:9px;margin:13px 0}.checkline input{width:auto}
+.modal-actions{display:flex;justify-content:space-between;gap:8px;margin-top:17px}.right{display:flex;gap:8px}
+@media(max-width:700px){header{padding:14px}main{padding:15px 10px}.cards{grid-template-columns:1fr}.analysis-layout{grid-template-columns:1fr}h1{font-size:22px}}
+@media print{header,.tabs,.actions,.note{display:none!important}main{padding:0}#schedule{min-width:0}}
+</style></head>
+<body>
+<header><div class="brand">My<span>Schedule</span></div><div class="actions"><button class="secondary" id="themeBtn">🌙 Dark mode</button><button class="secondary" id="printBtn">Print</button><button class="primary" id="addBtn">＋ Add activity</button></div></header>
+<main>
+ <div class="topline"><div><h1 id="pageTitle">Weekly schedule</h1><div class="sub" id="pageSub">Plan your week, one activity at a time.</div></div><div class="actions"><button class="secondary" id="clearBtn">Clear schedule</button></div></div>
+ <div class="tabs">
+  <button class="secondary tab active" id="scheduleTab">📅 Schedule</button>
+  <button class="secondary tab" id="studyTab">📚 Study Hours</button>
+  <button class="secondary tab" id="analysisTab">📊 Analysis</button>
+ </div>
+ <section id="schedulePage" class="panel"><div class="schedule-wrap"><div id="schedule"></div></div><div class="legend"><span>Tip: select an hour to add an activity. Activities are positioned by their exact start and end times.</span></div></section>
+ <section id="analysisPage" class="hidden">
+  <div class="panel section breakdown-panel">
+   <h2>Time Breakdown</h2>
+   <div class="muted" style="margin:-6px 0 14px">Weekly allocation out of 168 hours</div>
+   <div id="timeBreakdown"></div>
+  </div>
+  <div class="cards" style="margin-top:14px">
+   <div class="metric"><div class="muted">Total planned time</div><div class="num" id="totalHours">0h</div></div>
+   <div class="metric"><div class="muted">Unallocated free time</div><div class="num" id="freeHours">168h</div></div>
+   <div class="metric"><div class="muted">Activities planned</div><div class="num" id="activityCount">0</div></div>
+  </div>
+  <div class="panel section" style="margin-top:14px">
+   <div class="month-toolbar"><div><h2 style="margin:0">Monthly work & free-time analysis</h2><div class="muted">Daily estimates from your repeating weekly timetable</div></div><input type="month" id="analysisMonth" style="max-width:190px"></div>
+   <div class="chart-legend"><span><i style="background:#21a68a"></i>Scheduled work</span><span><i style="background:#a5adbd"></i>Unallocated time</span></div>
+   <div id="monthlyWorkChart" class="chart-scroll"></div>
+   <div id="monthlyDayList" class="monthly-day-list"></div>
+  </div>
+  <div class="panel section" style="margin-top:14px"><h2>Activity totals</h2><div id="totalsList" class="muted">No activities yet.</div></div>
+ </section>
+ <section id="studyPage" class="hidden">
+  <div class="panel section">
+   <h2>Study Hours</h2>
+   <p class="muted">Enter your study hours for a date. Compare your entered hours with the study time allocated to Combined Maths, Physics and Chemistry in that day's timetable.</p>
+   <div class="study-entry">
+    <div class="field"><label for="studyDate">Date</label><input type="date" id="studyDate"></div>
+    <div class="field"><label for="studyEntered">Study hours</label><input type="number" id="studyEntered" min="0" max="24" step="0.25" placeholder="e.g. 4.5"></div>
+    <button class="primary" id="saveStudy">Save study hours</button>
+   </div>
+   <div class="chart-legend" style="margin-top:18px"><span><i style="background:#6574e8"></i>Studied hours</span><span><i style="background:#21a68a"></i>Study-task time in timetable</span></div>
+   <div class="month-toolbar" style="margin-top:15px"><h2 style="margin:0">Monthly study comparison</h2><input type="month" id="studyMonth" style="max-width:190px"></div>
+   <div id="studyLineChart" class="chart-scroll"></div>
+   <div class="study-summary" id="studySummary"></div>
+  </div>
+ </section>
+ <div class="note">Saved automatically in this browser on this PC.</div>
+</main>
+<div class="backdrop" id="backdrop"><form class="modal" id="eventForm">
+ <h2 id="modalTitle">Add activity</h2>
+ <div class="field"><label for="eventName">Activity name</label><input id="eventName" maxlength="60" placeholder="e.g. Chemistry - Physical" required></div>
+ <div class="field"><label for="eventCategory">Subject / activity type</label><select id="eventCategory"><option value="maths">📐 Combined Maths</option><option value="physics">⚛️ Physics</option><option value="chemistry">🧪 Chemistry</option><option value="other">🎯 Other Activities</option></select></div>
+ <div class="field"><label for="eventDay">Day</label><select id="eventDay"></select></div>
+ <div class="grid2"><div class="field"><label for="startTime">Start time</label><input id="startTime" type="time" value="08:00" required></div><div class="field"><label for="endTime">End time</label><input id="endTime" type="time" value="09:00" required></div></div>
+ <div class="field"><label for="eventColor">Activity color</label><select id="eventColor"><option value="#6475e8">Blue</option><option value="#21a68a">Green</option><option value="#ed9a42">Orange</option><option value="#c16bd4">Purple</option><option value="#e36b80">Pink</option><option value="#4b9fc7">Teal</option><option value="#28d8e8">Cyan</option></select></div>
+ 
+ <div class="field"><label for="eventNotes">Notes (optional)</label><textarea id="eventNotes" rows="2" placeholder="Add a note..."></textarea></div>
+ <div class="modal-actions"><button type="button" class="danger" id="deleteBtn" style="display:none">Delete</button><div class="right"><button type="button" class="secondary" id="cancelBtn">Cancel</button><button type="submit" class="primary">Save activity</button></div></div>
+</form></div>
+<script>
+const days=["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],startHour=6,endHour=23,step=30;
+const $=id=>document.getElementById(id);
+let events=[];try{events=JSON.parse(localStorage.getItem("myScheduleEvents")||"[]")}catch(e){events=[]}
+let editingId=null;
+function timeMin(t){let [h,m]=t.split(":").map(Number);return h*60+m}
+function fmt(n){let h=Math.floor(n/60),m=n%60;return h?`${h}h${m?` ${m}m`:""}`:`${m}m`}
+function persist(){localStorage.setItem("myScheduleEvents",JSON.stringify(events));render();renderAnalysis()}
+function render(){
+ const root=$("schedule");root.innerHTML="";
+ let head=document.createElement("div");head.className="cell dayhead";head.textContent="TIME";root.append(head);
+ days.forEach(d=>{let x=document.createElement("div");x.className="cell dayhead";x.textContent=d.slice(0,3);root.append(x)});
+ for(let t=startHour*60;t<endHour*60;t+=60){
+  const hour=Math.floor(t/60);
+  let th=document.createElement("div");th.className="cell timehead hour-label";th.textContent=(hour%12||12)+(hour<12?" AM":" PM");root.append(th);
+  days.forEach((day,di)=>{let slot=document.createElement("div");slot.className="cell slot hour-row";slot.dataset.day=di;slot.onclick=()=>openModal(null,di,String(hour).padStart(2,"0")+":00");
+   events.filter(e=>e.day===di&&timeMin(e.start)>=t&&timeMin(e.start)<t+60).forEach(ev=>{
+    let card=document.createElement("div");card.className="event";card.style.setProperty("--event-color",ev.color||"#6475e8");
+    card.style.top=((timeMin(ev.start)-t)/60*42+2)+"px";
+    card.style.height=Math.max(14,(timeMin(ev.end)-timeMin(ev.start))/60*42-4)+"px";
+    let heading=document.createElement("div");heading.className="event-heading";
+    let icon=document.createElement("span");icon.className="event-icon";icon.textContent=categories[ev.category]?.symbol||"🎯";heading.append(icon);
+    let title=document.createElement("span");title.className="event-name";title.textContent=ev.name;heading.append(title);card.append(heading);
+    let timeLabel=document.createElement("small");timeLabel.className="event-time";timeLabel.textContent=ev.start+" – "+ev.end;card.append(timeLabel);
+    let catTag=document.createElement("small");catTag.className="event-category";catTag.textContent=categories[ev.category]?.name||"Other Activities";card.append(catTag);
+    if(ev.main){let tag=document.createElement("small");tag.className="event-main";tag.textContent="★ Main activity";card.append(tag)}
+    card.onclick=e=>{e.stopPropagation();openModal(ev.id)};slot.append(card);
+   });root.append(slot);
+  });
+ }
+}
+const categories={
+ maths:{name:"Combined Maths",symbol:"📐",color:"#6475e8"},
+ physics:{name:"Physics",symbol:"⚛️",color:"#28a6c7"},
+ chemistry:{name:"Chemistry",symbol:"🧪",color:"#21a68a"},
+ other:{name:"Other Activities",symbol:"🎯",color:"#ed9a42"}
+};
+function dayStudyMinutes(dayIndex){
+ return events.filter(e=>e.day===dayIndex&&["maths","physics","chemistry"].includes(e.category))
+  .reduce((sum,e)=>sum+Math.max(0,timeMin(e.end)-timeMin(e.start)),0);
+}
+function dayWorkMinutes(dayIndex){
+ return events.filter(e=>e.day===dayIndex)
+  .reduce((sum,e)=>sum+Math.max(0,timeMin(e.end)-timeMin(e.start)),0);
+}
+function renderAnalysis(){
+ const sums={maths:0,physics:0,chemistry:0,other:0};let total=0,byName={};
+ events.forEach(e=>{
+  let d=Math.max(0,timeMin(e.end)-timeMin(e.start));if(!d)return;
+  let cat=categories[e.category]?e.category:"other";sums[cat]+=d;total+=d;
+  let key=e.name.trim();if(!byName[key])byName[key]={minutes:0,category:cat,symbol:categories[cat].symbol};byName[key].minutes+=d;
+ });
+ const week=7*24*60,free=Math.max(0,week-total);
+ $("totalHours").textContent=fmt(total);$("freeHours").textContent=fmt(free);$("activityCount").textContent=events.length;
+ const rows=[{key:"maths",label:"Combined Maths"},{key:"physics",label:"Physics"},{key:"chemistry",label:"Chemistry"},{key:"other",label:"Other Activities"},{key:"free",label:"Unallocated Free Time",symbol:"⌛",minutes:free,color:"#9aa3b2"}];
+ $("timeBreakdown").innerHTML=rows.map(row=>{
+  const minutes=row.key==="free"?row.minutes:sums[row.key],symbol=row.symbol||categories[row.key].symbol,color=row.color||categories[row.key].color,pct=minutes/week*100;
+  return `<div class="breakdown-row"><div class="breakdown-top"><div class="breakdown-name"><span class="category-icon">${symbol}</span><span>${row.label}</span></div><div class="breakdown-value">${fmt(minutes)} <em>— ${pct.toFixed(1).replace(/\.0$/,"")}%</em></div></div><div class="breakdown-track"><div class="breakdown-fill" style="width:${Math.min(100,pct)}%;background:${color}"></div></div></div>`;
+ }).join("");
+ let all=Object.entries(byName).sort((a,b)=>b[1].minutes-a[1].minutes);
+ $("totalsList").innerHTML=all.length?all.map(([n,v])=>`<div class="activity-row"><span>${v.symbol} ${esc(n)} <small class="muted">(${categories[v.category].name})</small></span><strong>${fmt(v.minutes)}</strong></div>`).join(""):"No activities yet.";
+ renderMonthlyAnalysis();
+}
+function selectedMonth(id){
+ const raw=$(id).value;if(!raw)return new Date().toISOString().slice(0,7);
+ return raw;
+}
+function monthDays(month){const [y,m]=month.split("-").map(Number);return new Date(y,m,0).getDate()}
+function weekdayIndex(date){return (date.getDay()+6)%7}
+function renderMonthlyAnalysis(){
+ const month=selectedMonth("analysisMonth"),count=monthDays(month),[yy,mm]=month.split("-").map(Number);
+ const daily=[];let sumWork=0,sumFree=0;
+ for(let d=1;d<=count;d++){
+  const date=new Date(yy,mm-1,d),work=dayWorkMinutes(weekdayIndex(date)),free=Math.max(0,1440-work);
+  daily.push({d,work,free});sumWork+=work;sumFree+=free;
+ }
+ const w= Math.max(680,count*27+55),h=230,left=35,right=12,top=12,bottom=35,plotH=h-top-bottom,base=h-bottom,barW=Math.max(7,Math.min(16,(w-left-right)/count*.55)),gap=(w-left-right)/count;
+ let svg=`<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" role="img" aria-label="Monthly scheduled work and unallocated time chart">`;
+ [0,6,12,18,24].forEach(v=>{let y=base-v/24*plotH;svg+=`<line x1="${left}" y1="${y}" x2="${w-right}" y2="${y}" stroke="var(--line)" stroke-width="1"/><text x="${left-7}" y="${y+4}" text-anchor="end" fill="var(--muted)" font-size="10">${v}h</text>`});
+ daily.forEach(o=>{let x=left+(o.d-.5)*gap,workH=o.work/60/24*plotH,freeH=o.free/60/24*plotH;
+  svg+=`<rect x="${x-barW/2}" y="${base-workH}" width="${barW}" height="${workH}" rx="2" fill="#21a68a"><title>Day ${o.d}: ${fmt(o.work)} scheduled work</title></rect>`;
+  svg+=`<rect x="${x-barW/2}" y="${base-workH-freeH}" width="${barW}" height="${freeH}" rx="2" fill="#9aa3b2" opacity=".55"><title>Day ${o.d}: ${fmt(o.free)} unallocated time</title></rect>`;
+  if(count<=16||o.d%2===1||o.d===count)svg+=`<text x="${x}" y="${h-12}" text-anchor="middle" fill="var(--muted)" font-size="10">${o.d}</text>`;
+ });
+ svg+=`</svg>`;$("monthlyWorkChart").innerHTML=svg;
+ $("monthlyDayList").innerHTML=daily.map(o=>`<div class="day-stat"><strong>${String(o.d).padStart(2,"0")} ${month}</strong><div>Work: ${fmt(o.work)}</div><div>Unallocated: ${fmt(o.free)}</div></div>`).join("");
+}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+let studyEntries={};try{studyEntries=JSON.parse(localStorage.getItem("myScheduleStudyEntries")||"{}")}catch(e){studyEntries={}}
+function localISO(date){const y=date.getFullYear(),m=String(date.getMonth()+1).padStart(2,"0"),d=String(date.getDate()).padStart(2,"0");return `${y}-${m}-${d}`}
+function saveStudyEntry(){
+ const date=$("studyDate").value,value=Number($("studyEntered").value);
+ if(!date||!Number.isFinite(value)||value<0||value>24){alert("Enter a date and a study time between 0 and 24 hours.");return}
+ studyEntries[date]=value;localStorage.setItem("myScheduleStudyEntries",JSON.stringify(studyEntries));
+ $("studyMonth").value=date.slice(0,7);renderStudyPage();
+}
+function renderStudyPage(){
+ const month=selectedMonth("studyMonth"),count=monthDays(month),[yy,mm]=month.split("-").map(Number),points=[];
+ for(let d=1;d<=count;d++){
+  const date=new Date(yy,mm-1,d),key=localISO(date),entered=(studyEntries[key]||0),planned=dayStudyMinutes(weekdayIndex(date))/60;
+  points.push({d,entered,planned,key});
+ }
+ const w=Math.max(680,count*27+55),h=250,left=38,right=14,top=16,bottom=38,plotH=h-top-bottom,maxVal=Math.max(6,...points.map(p=>Math.max(p.entered,p.planned))),max=Math.ceil(maxVal/2)*2||6;
+ let svg=`<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" role="img" aria-label="Monthly study hours comparison">`;
+ for(let v=0;v<=max;v+=2){let y=h-bottom-v/max*plotH;svg+=`<line x1="${left}" y1="${y}" x2="${w-right}" y2="${y}" stroke="var(--line)"/><text x="${left-8}" y="${y+4}" text-anchor="end" fill="var(--muted)" font-size="10">${v}h</text>`}
+ const xAt=d=>left+(d-.5)*(w-left-right)/count,yAt=v=>h-bottom-v/max*plotH;
+ const poly=(key,color)=>{let coords=points.map(p=>`${xAt(p.d)},${yAt(p[key])}`).join(" ");return `<polyline points="${coords}" fill="none" stroke="${color}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>`};
+ svg+=poly("entered","#6574e8")+poly("planned","#21a68a");
+ points.forEach(p=>{svg+=`<circle cx="${xAt(p.d)}" cy="${yAt(p.entered)}" r="3" fill="#6574e8"><title>${p.key}: entered ${p.entered}h</title></circle><circle cx="${xAt(p.d)}" cy="${yAt(p.planned)}" r="3" fill="#21a68a"><title>${p.key}: timetable study tasks ${p.planned.toFixed(1)}h</title></circle>`;
+  if(count<=16||p.d%2===1||p.d===count)svg+=`<text x="${xAt(p.d)}" y="${h-12}" text-anchor="middle" fill="var(--muted)" font-size="10">${p.d}</text>`});
+ svg+=`</svg>`;$("studyLineChart").innerHTML=svg;
+ const enteredTotal=points.reduce((s,p)=>s+p.entered,0),plannedTotal=points.reduce((s,p)=>s+p.planned,0);
+ $("studySummary").innerHTML=`<div class="metric"><div class="muted">Entered study hours</div><div class="num">${fmt(Math.round(enteredTotal*60))}</div></div><div class="metric"><div class="muted">Study time in timetable</div><div class="num">${fmt(Math.round(plannedTotal*60))}</div></div>`;
+ const selected=$("studyDate").value;if(selected&&selected.startsWith(month))$("studyEntered").value=studyEntries[selected]??"";
+}
+days.forEach((d,i)=>{let o=document.createElement("option");o.value=i;o.textContent=d;$("eventDay").append(o)});
+function openModal(id=null,day=0,time="08:00"){
+ editingId=id;let e=events.find(x=>x.id===id);$("modalTitle").textContent=e?"Edit activity":"Add activity";
+ $("eventName").value=e?.name||"";$("eventCategory").value=e?.category||"other";$("eventDay").value=e?.day??day;$("startTime").value=e?.start||time;
+ let [h,m]=time.split(":").map(Number);$("endTime").value=e?.end||`${String(Math.min(23,h+1)).padStart(2,"0")}:${String(m).padStart(2,"0")}`;
+ $("eventColor").value=e?.color||"#6475e8";$("eventNotes").value=e?.notes||"";
+ $("deleteBtn").style.display=e?"inline-block":"none";$("backdrop").classList.add("open");$("eventName").focus();
+}
+function closeModal(){$("backdrop").classList.remove("open");editingId=null}
+$("eventForm").onsubmit=e=>{e.preventDefault();let start=$("startTime").value,end=$("endTime").value;if(timeMin(end)<=timeMin(start)){alert("End time must be later than start time.");return}
+ const day=+$("eventDay").value;
+ const conflict=events.find(x=>x.id!==editingId&&x.day===day&&timeMin(start)<timeMin(x.end)&&timeMin(end)>timeMin(x.start));
+ if(conflict){alert(`This time overlaps with “${conflict.name}” (${conflict.start} – ${conflict.end}) on ${days[day]}. Please choose a different time.`);return}
+ let item={id:editingId||String(Date.now()),name:$("eventName").value.trim(),category:$("eventCategory").value,day,start,end,color:$("eventColor").value,main:false,notes:$("eventNotes").value.trim()};
+ if(editingId)events=events.map(x=>x.id===editingId?item:x);else events.push(item);persist();closeModal()};
+$("addBtn").onclick=()=>openModal();$("cancelBtn").onclick=closeModal;
+$("deleteBtn").onclick=()=>{if(editingId&&confirm("Delete this activity?")){events=events.filter(x=>x.id!==editingId);persist();closeModal()}};
+$("clearBtn").onclick=()=>{if(confirm("Clear all activities?")){events=[];persist()}};
+$("printBtn").onclick=()=>window.print();
+$("backdrop").onclick=e=>{if(e.target===$("backdrop"))closeModal()};
+$("scheduleTab").onclick=()=>showPage("schedule");$("analysisTab").onclick=()=>showPage("analysis");$("studyTab").onclick=()=>showPage("study");
+function showPage(which){
+ const schedule=which==="schedule",analysis=which==="analysis",study=which==="study";
+ $("schedulePage").classList.toggle("hidden",!schedule);$("analysisPage").classList.toggle("hidden",!analysis);$("studyPage").classList.toggle("hidden",!study);
+ $("scheduleTab").classList.toggle("active",schedule);$("analysisTab").classList.toggle("active",analysis);$("studyTab").classList.toggle("active",study);
+ $("pageTitle").textContent=schedule?"Weekly schedule":analysis?"Schedule analysis":"Study Hours";
+ $("pageSub").textContent=schedule?"Plan your week, one activity at a time.":analysis?"Review scheduled work and unallocated time by month.":"Compare your entered study hours with study tasks in your timetable.";
+ if(analysis)renderAnalysis();if(study)renderStudyPage();
+}
+let dark=localStorage.getItem("myScheduleTheme")==="dark";function setTheme(){document.body.classList.toggle("dark",dark);$("themeBtn").textContent=dark?"☀️ Light mode":"🌙 Dark mode";localStorage.setItem("myScheduleTheme",dark?"dark":"light")}
+$("themeBtn").onclick=()=>{dark=!dark;setTheme()};
+const today=new Date();$("studyDate").value=localISO(today);$("analysisMonth").value=localISO(today).slice(0,7);$("studyMonth").value=localISO(today).slice(0,7);
+$("saveStudy").onclick=saveStudyEntry;
+$("studyDate").addEventListener("change",()=>{$("studyEntered").value=studyEntries[$("studyDate").value]??"";$("studyMonth").value=$("studyDate").value.slice(0,7);renderStudyPage()});
+$("studyMonth").addEventListener("change",renderStudyPage);$("analysisMonth").addEventListener("change",renderMonthlyAnalysis);
+setTheme();render();renderAnalysis();renderStudyPage();
+</script></body></html>
