@@ -3,13 +3,13 @@
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>My Schedule Builder</title>
- <link rel="icon" type="image/png" href="ficon.png">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop stop-color='%238b5cf6'/%3E%3Cstop offset='1' stop-color='%234f72e8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='15' fill='%231b2232'/%3E%3Crect x='13' y='17' width='38' height='34' rx='6' fill='url(%23g)'/%3E%3Cpath d='M13 26h38' stroke='white' stroke-width='4'/%3E%3Cpath d='M23 12v10M41 12v10' stroke='white' stroke-width='4' stroke-linecap='round'/%3E%3Cpath d='m23 38 6 6 12-12' fill='none' stroke='white' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <style>
-:root{--bg:#f3f5fa;--panel:#fff;--ink:#202638;--muted:#778096;--line:#e5e8f0;--soft:#f7f8fc;--accent:#6574e8;--shadow:0 5px 22px #2026380c}
-body.dark{--bg:#111521;--panel:#1b2232;--ink:#edf0fa;--muted:#a0a9bd;--line:#30394d;--soft:#222b3e;--accent:#8792ff;--shadow:0 5px 22px #0003}
+:root{--bg:#f3f5fa;--panel:#fff;--ink:#202638;--muted:#778096;--line:#e5e8f0;--soft:#f7f8fc;--accent:#6574e8;--brand-my:#000;--shadow:0 5px 22px #2026380c}
+body.dark{--bg:#111521;--panel:#1b2232;--ink:#edf0fa;--muted:#a0a9bd;--line:#30394d;--soft:#222b3e;--accent:#8792ff;--brand-my:#fff;--shadow:0 5px 22px #0003}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;transition:.18s}
 header{display:flex;justify-content:space-between;align-items:center;padding:17px 24px;background:var(--panel);border-bottom:1px solid var(--line);gap:12px}
-.brand{font-size:19px;font-weight:800}.brand span{color:var(--accent)}
+.brand{display:flex;align-items:center;gap:6px;font-size:19px;font-weight:800;letter-spacing:-.65px;color:#f5f6ff;white-space:nowrap}.brand-icon{width:25px;height:25px;flex:0 0 auto}.brand span{background:linear-gradient(100deg,#a78bfa 0%,#647cff 100%);-webkit-background-clip:text;background-clip:text;color:transparent}.brand .brand-my{background:none;color:var(--brand-my);-webkit-text-fill-color:var(--brand-my)}
 button{border:1px solid transparent;border-radius:9px;padding:10px 14px;font:inherit;font-weight:650;cursor:pointer;transition:background .18s,border-color .18s,box-shadow .18s,transform .18s}
 button:hover{transform:translateY(-1px)}
 .primary{background:linear-gradient(135deg,#7957e8,#a34fe0);color:#fff;border-color:#a98bff;box-shadow:0 0 0 1px #9867ff33,0 0 15px #895cff35}
@@ -24,7 +24,9 @@ button:hover{transform:translateY(-1px)}
 .tab.active{background:color-mix(in srgb,var(--tab-neon,#a879ff) 19%,var(--panel));color:var(--tab-neon,#c5aaff);border-color:var(--tab-neon,#a879ff);box-shadow:inset 0 0 14px color-mix(in srgb,var(--tab-neon,#a879ff) 12%,transparent),0 0 15px color-mix(in srgb,var(--tab-neon,#a879ff) 28%,transparent)}
 main{max-width:1500px;margin:auto;padding:23px}.topline{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:17px}
 h1{font-size:25px;margin:0 0 4px;letter-spacing:-.6px}.sub,.muted{color:var(--muted)}.actions,.tabs{display:flex;gap:8px;flex-wrap:wrap}
-.tabs{margin-bottom:15px}.tabs .tab.active{background:color-mix(in srgb,var(--tab-neon,#a879ff) 22%,var(--panel));color:var(--tab-neon,#d9caff);border-color:var(--tab-neon,#a879ff);box-shadow:inset 0 0 18px color-mix(in srgb,var(--tab-neon,#a879ff) 18%,transparent),0 0 7px color-mix(in srgb,var(--tab-neon,#a879ff) 65%,transparent),0 0 20px color-mix(in srgb,var(--tab-neon,#a879ff) 38%,transparent)}
+.tabs{margin-bottom:15px;align-items:center}.tabs .tab.active{background:color-mix(in srgb,var(--tab-neon,#a879ff) 22%,var(--panel));color:var(--tab-neon,#d9caff);border-color:var(--tab-neon,#a879ff);box-shadow:inset 0 0 18px color-mix(in srgb,var(--tab-neon,#a879ff) 18%,transparent),0 0 7px color-mix(in srgb,var(--tab-neon,#a879ff) 65%,transparent),0 0 20px color-mix(in srgb,var(--tab-neon,#a879ff) 38%,transparent)}
+#scheduleActions{margin-left:auto}
+#editTableBtn{width:145px;white-space:nowrap}
 .panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);overflow:hidden}
 #schedule{min-width:900px;display:grid;grid-template-columns:70px repeat(7,minmax(110px,1fr))}.schedule-wrap{overflow:auto}
 .cell{border-right:1px solid var(--line);border-bottom:1px solid var(--line);min-height:42px;position:relative;padding:3px}
@@ -38,17 +40,15 @@ h1{font-size:25px;margin:0 0 4px;letter-spacing:-.6px}.sub,.muted{color:var(--mu
 
 .slot{cursor:pointer;background:var(--panel)}.slot:hover{background:var(--soft)}
 .slot{overflow:visible}
-.event{position:absolute;z-index:4;left:3px;right:3px;top:2px;border-radius:9px;padding:5px 7px;overflow:hidden;font-size:10px;line-height:1.22;border:1px solid color-mix(in srgb,var(--event-color) 95%,white);border-left:4px solid var(--event-color);background:color-mix(in srgb,var(--event-color) 24%,#111827);color:#f5f5ff;cursor:pointer;box-shadow:inset 0 0 9px color-mix(in srgb,var(--event-color) 10%,transparent),0 0 3px color-mix(in srgb,var(--event-color) 42%,transparent),0 0 7px color-mix(in srgb,var(--event-color) 22%,transparent);transition:filter .16s,box-shadow .16s,border-color .16s}
+.event{position:absolute;z-index:4;left:3px;right:3px;top:2px;border-radius:9px;padding:5px 7px;overflow:visible;font-size:10px;line-height:1.22;border:1px solid color-mix(in srgb,var(--event-color) 95%,white);border-left:4px solid var(--event-color);background:color-mix(in srgb,var(--event-color) 24%,#111827);color:#f5f5ff;cursor:pointer;box-shadow:inset 0 0 9px color-mix(in srgb,var(--event-color) 10%,transparent),0 0 3px color-mix(in srgb,var(--event-color) 42%,transparent),0 0 7px color-mix(in srgb,var(--event-color) 22%,transparent);transition:filter .16s,box-shadow .16s,border-color .16s}
 .event:hover{filter:brightness(1.08);border-color:color-mix(in srgb,var(--event-color) 68%,white);box-shadow:inset 0 0 11px color-mix(in srgb,var(--event-color) 13%,transparent),0 0 4px color-mix(in srgb,var(--event-color) 55%,transparent),0 0 10px color-mix(in srgb,var(--event-color) 30%,transparent)}
 .event-heading{display:flex;align-items:center;gap:5px;min-width:0;font-size:11px;font-weight:750;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 0 3px color-mix(in srgb,var(--event-color) 28%,transparent)}
 .event-icon{flex:0 0 auto;font-size:12px}
 .event-name{overflow:hidden;text-overflow:ellipsis}
 .event-time{display:block;margin-top:2px;color:#dce3ff;font-size:10px;font-variant-numeric:tabular-nums;white-space:nowrap}
-.event-category{display:block;margin-top:1px;color:color-mix(in srgb,var(--event-color) 62%,white);font-size:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 0 3px color-mix(in srgb,var(--event-color) 25%,transparent)}
 .event-main{display:block;color:#ffe08a;font-size:9px;margin-top:2px}
 body:not(.dark) .event{background:color-mix(in srgb,var(--event-color) 15%,#fff);color:#202638}
 body:not(.dark) .event-time{color:#4c5870}
-body:not(.dark) .event-category{color:color-mix(in srgb,var(--event-color) 75%,#263044)}
 .legend{display:flex;gap:12px;flex-wrap:wrap;padding:12px 15px;color:var(--muted);font-size:12px}
 .note{font-size:12px;color:var(--muted);margin-top:12px}
 .hidden{display:none!important}
@@ -90,18 +90,43 @@ input,select,textarea{width:100%;padding:10px;border:1px solid var(--line);borde
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.checkline{display:flex;align-items:center;gap:9px;margin:13px 0}.checkline input{width:auto}
 .modal-actions{display:flex;justify-content:space-between;gap:8px;margin-top:17px}.right{display:flex;gap:8px}
 @media(max-width:700px){header{padding:14px}main{padding:15px 10px}.cards{grid-template-columns:1fr}.analysis-layout{grid-template-columns:1fr}h1{font-size:22px}}
-@media print{header,.tabs,.actions,.note{display:none!important}main{padding:0}#schedule{min-width:0}}
+
+.editing-hint{font-size:11px;color:var(--muted);margin-left:8px}
+.event-note-popover{position:absolute;left:0;top:calc(100% + 5px);z-index:20;min-width:150px;max-width:230px;padding:9px 11px;border:1px solid color-mix(in srgb,var(--event-color) 65%,white);border-radius:9px;background:#171d2b;color:#f5f6ff;box-shadow:0 8px 24px #0005;white-space:normal;font-size:11px;line-height:1.4;display:none}
+.event.note-open .event-note-popover{display:block}
+.event.no-note{cursor:default}
+#editTableBtn.editing{background:#312456;color:#d8c8ff;border-color:#a78bfa;box-shadow:0 0 14px #8b5cf650}
+@page{size:A4 landscape;margin:7mm}
+@media print{
+  html,body{width:100%;height:auto;background:#fff!important;color:#111!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  header,.tabs,.actions,.note,.legend,.sub,.backdrop,#analysisPage,#studyPage{display:none!important}
+  main{max-width:none;width:100%;margin:0;padding:0}
+  .topline{display:block;margin:0 0 5mm}
+  #pageTitle{display:block!important;font-size:18pt;color:#111!important;margin:0 0 3mm}
+  #schedulePage{display:block!important;border:0!important;box-shadow:none!important;overflow:visible!important}
+  .schedule-wrap{overflow:visible!important;height:645px!important}
+  #schedule{width:116.28%!important;min-width:0!important;grid-template-columns:14mm repeat(7,minmax(0,1fr))!important;transform:scale(.86);transform-origin:top left}
+  #schedule .cell{min-width:0!important;min-height:42px!important;padding:2px!important}
+  #schedule .dayhead{height:34px!important;min-height:34px!important;font-size:9pt}
+  #schedule .timehead{font-size:7pt!important}
+  #schedule .event{font-size:7pt!important;padding:3px!important;box-shadow:none!important}
+  #schedule .event-heading{font-size:7pt!important}
+  #schedule .event-time{font-size:6pt!important}
+  #schedule .event-note-popover{display:none!important}
+}
+
 </style></head>
 <body>
-<header><div class="brand">My<span>Schedule</span></div><div class="actions"><button class="secondary" id="themeBtn">🌙 Dark mode</button><button class="secondary" id="printBtn">Print</button><button class="primary" id="addBtn">＋ Add activity</button></div></header>
+<header><div class="brand"><svg class="brand-icon" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><defs><linearGradient id="brand-icon-gradient" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#8b5cf6"/><stop offset="1" stop-color="#4f72e8"/></linearGradient></defs><rect x="13" y="17" width="38" height="34" rx="6" fill="url(#brand-icon-gradient)"/><path d="M13 26h38" stroke="white" stroke-width="4"/><path d="M23 12v10M41 12v10" stroke="#8b5cf6" stroke-width="5" stroke-linecap="round"/><path d="m23 38 6 6 12-12" fill="none" stroke="white" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="brand-my">My</span><span>Schedule</span></div><div class="actions"><button class="secondary" id="themeBtn">🌙 Dark mode</button><button class="secondary" id="printBtn">Print</button></div></header>
 <main>
- <div class="topline"><div><h1 id="pageTitle">Weekly schedule</h1><div class="sub" id="pageSub">Plan your week, one activity at a time.</div></div><div class="actions"><button class="secondary" id="clearBtn">Clear schedule</button></div></div>
+ <div class="topline"><div><h1 id="pageTitle">Weekly schedule</h1><div class="sub" id="pageSub">Plan your week, one activity at a time.</div></div><div class="actions"><button class="primary hidden" id="addBtn">＋ Add activity</button><button class="secondary hidden" id="clearBtn">Clear schedule</button></div></div>
  <div class="tabs">
   <button class="secondary tab active" id="scheduleTab">📅 Schedule</button>
   <button class="secondary tab" id="studyTab">📚 Study Hours</button>
   <button class="secondary tab" id="analysisTab">📊 Analysis</button>
+  <div class="actions" id="scheduleActions"><button class="secondary" id="editTableBtn" aria-pressed="false">✎ Edit Table</button></div>
  </div>
- <section id="schedulePage" class="panel"><div class="schedule-wrap"><div id="schedule"></div></div><div class="legend"><span>Tip: select an hour to add an activity. Activities are positioned by their exact start and end times.</span></div></section>
+ <section id="schedulePage" class="panel"><div class="schedule-wrap"><div id="schedule"></div></div><div class="legend"><span>View mode: select an activity to see its note. Choose Edit Table to add or change activities.</span></div></section>
  <section id="analysisPage" class="hidden">
   <div class="panel section breakdown-panel">
    <h2>Time Breakdown</h2>
@@ -149,11 +174,18 @@ input,select,textarea{width:100%;padding:10px;border:1px solid var(--line);borde
  <div class="field"><label for="eventNotes">Notes (optional)</label><textarea id="eventNotes" rows="2" placeholder="Add a note..."></textarea></div>
  <div class="modal-actions"><button type="button" class="danger" id="deleteBtn" style="display:none">Delete</button><div class="right"><button type="button" class="secondary" id="cancelBtn">Cancel</button><button type="submit" class="primary">Save activity</button></div></div>
 </form></div>
+<div class="backdrop" id="clearConfirmBackdrop">
+ <section class="modal" role="alertdialog" aria-modal="true" aria-labelledby="clearConfirmTitle" aria-describedby="clearConfirmMessage" tabindex="-1">
+  <h2 id="clearConfirmTitle">Clear schedule?</h2>
+  <p class="muted" id="clearConfirmMessage">This will permanently delete all scheduled activities. This action cannot be undone.</p>
+  <div class="modal-actions"><span></span><div class="right"><button type="button" class="secondary" id="cancelClearBtn">Cancel</button><button type="button" class="danger" id="confirmClearBtn">OK</button></div></div>
+ </section>
+</div>
 <script>
 const days=["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],startHour=6,endHour=23,step=30;
 const $=id=>document.getElementById(id);
 let events=[];try{events=JSON.parse(localStorage.getItem("myScheduleEvents")||"[]")}catch(e){events=[]}
-let editingId=null;
+let editingId=null;let tableEditMode=false;
 function timeMin(t){let [h,m]=t.split(":").map(Number);return h*60+m}
 function fmt(n){let h=Math.floor(n/60),m=n%60;return h?`${h}h${m?` ${m}m`:""}`:`${m}m`}
 function persist(){localStorage.setItem("myScheduleEvents",JSON.stringify(events));render();renderAnalysis()}
@@ -164,7 +196,7 @@ function render(){
  for(let t=startHour*60;t<endHour*60;t+=60){
   const hour=Math.floor(t/60);
   let th=document.createElement("div");th.className="cell timehead hour-label";th.textContent=(hour%12||12)+(hour<12?" AM":" PM");root.append(th);
-  days.forEach((day,di)=>{let slot=document.createElement("div");slot.className="cell slot hour-row";slot.dataset.day=di;slot.onclick=()=>openModal(null,di,String(hour).padStart(2,"0")+":00");
+  days.forEach((day,di)=>{let slot=document.createElement("div");slot.className="cell slot hour-row";slot.dataset.day=di;slot.onclick=()=>{if(tableEditMode)openModal(null,di,String(hour).padStart(2,"0")+":00")};
    events.filter(e=>e.day===di&&timeMin(e.start)>=t&&timeMin(e.start)<t+60).forEach(ev=>{
     let card=document.createElement("div");card.className="event";card.style.setProperty("--event-color",ev.color||"#6475e8");
     card.style.top=((timeMin(ev.start)-t)/60*42+2)+"px";
@@ -173,9 +205,9 @@ function render(){
     let icon=document.createElement("span");icon.className="event-icon";icon.textContent=categories[ev.category]?.symbol||"🎯";heading.append(icon);
     let title=document.createElement("span");title.className="event-name";title.textContent=ev.name;heading.append(title);card.append(heading);
     let timeLabel=document.createElement("small");timeLabel.className="event-time";timeLabel.textContent=ev.start+" – "+ev.end;card.append(timeLabel);
-    let catTag=document.createElement("small");catTag.className="event-category";catTag.textContent=categories[ev.category]?.name||"Other Activities";card.append(catTag);
     if(ev.main){let tag=document.createElement("small");tag.className="event-main";tag.textContent="★ Main activity";card.append(tag)}
-    card.onclick=e=>{e.stopPropagation();openModal(ev.id)};slot.append(card);
+    if(ev.notes){let note=document.createElement("div");note.className="event-note-popover";note.textContent=ev.notes;card.append(note)}
+    card.onclick=e=>{e.stopPropagation();if(tableEditMode){openModal(ev.id);return}if(ev.notes){card.classList.toggle("note-open")}else{card.classList.remove("note-open")}};slot.append(card);
    });root.append(slot);
   });
  }
@@ -273,21 +305,40 @@ function openModal(id=null,day=0,time="08:00"){
  $("deleteBtn").style.display=e?"inline-block":"none";$("backdrop").classList.add("open");$("eventName").focus();
 }
 function closeModal(){$("backdrop").classList.remove("open");editingId=null}
-$("eventForm").onsubmit=e=>{e.preventDefault();let start=$("startTime").value,end=$("endTime").value;if(timeMin(end)<=timeMin(start)){alert("End time must be later than start time.");return}
+$("eventForm").onsubmit=e=>{e.preventDefault();if(!tableEditMode)return;let start=$("startTime").value,end=$("endTime").value;if(timeMin(end)<=timeMin(start)){alert("End time must be later than start time.");return}
  const day=+$("eventDay").value;
  const conflict=events.find(x=>x.id!==editingId&&x.day===day&&timeMin(start)<timeMin(x.end)&&timeMin(end)>timeMin(x.start));
  if(conflict){alert(`This time overlaps with “${conflict.name}” (${conflict.start} – ${conflict.end}) on ${days[day]}. Please choose a different time.`);return}
  let item={id:editingId||String(Date.now()),name:$("eventName").value.trim(),category:$("eventCategory").value,day,start,end,color:$("eventColor").value,main:false,notes:$("eventNotes").value.trim()};
  if(editingId)events=events.map(x=>x.id===editingId?item:x);else events.push(item);persist();closeModal()};
-$("addBtn").onclick=()=>openModal();$("cancelBtn").onclick=closeModal;
-$("deleteBtn").onclick=()=>{if(editingId&&confirm("Delete this activity?")){events=events.filter(x=>x.id!==editingId);persist();closeModal()}};
-$("clearBtn").onclick=()=>{if(confirm("Clear all activities?")){events=[];persist()}};
+function setTableEditMode(enabled){
+ tableEditMode=enabled;
+ $("editTableBtn").classList.toggle("editing",enabled);
+ $("editTableBtn").setAttribute("aria-pressed",String(enabled));
+ $("editTableBtn").textContent=enabled?"✓ Done Editing":"✎ Edit Table";
+ $("addBtn").disabled=!enabled;$("addBtn").classList.toggle("hidden",!enabled);
+ $("clearBtn").disabled=!enabled;$("clearBtn").style.opacity=enabled?"1":".5";$("clearBtn").classList.toggle("hidden",!enabled);
+ $("schedule").classList.toggle("table-edit-mode",enabled);
+}
+$("editTableBtn").onclick=()=>setTableEditMode(!tableEditMode);
+$("addBtn").onclick=()=>{if(tableEditMode)openModal()};
+$("cancelBtn").onclick=closeModal;
+$("deleteBtn").onclick=()=>{if(tableEditMode&&editingId&&confirm("Delete this activity?")){events=events.filter(x=>x.id!==editingId);persist();closeModal()}};
+function openClearConfirmation(){$("clearConfirmBackdrop").classList.add("open");$("cancelClearBtn").focus()}
+function closeClearConfirmation(){$("clearConfirmBackdrop").classList.remove("open");$("clearBtn").focus()}
+$("clearBtn").onclick=()=>{if(tableEditMode)openClearConfirmation()};
+$("cancelClearBtn").onclick=closeClearConfirmation;
+$("confirmClearBtn").onclick=()=>{if(tableEditMode){events=[];persist()}closeClearConfirmation()};
 $("printBtn").onclick=()=>window.print();
 $("backdrop").onclick=e=>{if(e.target===$("backdrop"))closeModal()};
+$("clearConfirmBackdrop").onclick=e=>{if(e.target===$("clearConfirmBackdrop"))closeClearConfirmation()};
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&$("clearConfirmBackdrop").classList.contains("open"))closeClearConfirmation()});
 $("scheduleTab").onclick=()=>showPage("schedule");$("analysisTab").onclick=()=>showPage("analysis");$("studyTab").onclick=()=>showPage("study");
 function showPage(which){
  const schedule=which==="schedule",analysis=which==="analysis",study=which==="study";
+ if(!schedule&&tableEditMode)setTableEditMode(false);
  $("schedulePage").classList.toggle("hidden",!schedule);$("analysisPage").classList.toggle("hidden",!analysis);$("studyPage").classList.toggle("hidden",!study);
+ $("scheduleActions").classList.toggle("hidden",!schedule);
  $("scheduleTab").classList.toggle("active",schedule);$("analysisTab").classList.toggle("active",analysis);$("studyTab").classList.toggle("active",study);
  $("pageTitle").textContent=schedule?"Weekly schedule":analysis?"Schedule analysis":"Study Hours";
  $("pageSub").textContent=schedule?"Plan your week, one activity at a time.":analysis?"Review scheduled work and unallocated time by month.":"Compare your entered study hours with study tasks in your timetable.";
@@ -299,5 +350,5 @@ const today=new Date();$("studyDate").value=localISO(today);$("analysisMonth").v
 $("saveStudy").onclick=saveStudyEntry;
 $("studyDate").addEventListener("change",()=>{$("studyEntered").value=studyEntries[$("studyDate").value]??"";$("studyMonth").value=$("studyDate").value.slice(0,7);renderStudyPage()});
 $("studyMonth").addEventListener("change",renderStudyPage);$("analysisMonth").addEventListener("change",renderMonthlyAnalysis);
-setTheme();render();renderAnalysis();renderStudyPage();
+setTheme();setTableEditMode(false);render();renderAnalysis();renderStudyPage();
 </script></body></html>
