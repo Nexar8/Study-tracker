@@ -12,22 +12,62 @@ header{display:flex;justify-content:space-between;align-items:center;padding:17p
 .brand{display:flex;align-items:center;gap:6px;font-size:19px;font-weight:800;letter-spacing:-.65px;color:#f5f6ff;white-space:nowrap}.brand-icon{width:25px;height:25px;flex:0 0 auto}.brand span{background:linear-gradient(100deg,#a78bfa 0%,#647cff 100%);-webkit-background-clip:text;background-clip:text;color:transparent}.brand .brand-my{background:none;color:var(--brand-my);-webkit-text-fill-color:var(--brand-my)}
 button{border:1px solid transparent;border-radius:9px;padding:10px 14px;font:inherit;font-weight:650;cursor:pointer;transition:background .18s,border-color .18s,box-shadow .18s,transform .18s}
 button:hover{transform:translateY(-1px)}
+.icon-button{width:44px;height:44px;padding:0;display:grid;place-items:center}.icon-button svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .primary{background:linear-gradient(135deg,#7957e8,#a34fe0);color:#fff;border-color:#a98bff;box-shadow:0 0 0 1px #9867ff33,0 0 15px #895cff35}
 .primary:hover{box-shadow:0 0 0 1px #b89aff66,0 0 20px #895cff65}
 .secondary{background:color-mix(in srgb,#8b5cf6 8%,var(--panel));color:var(--ink);border:1px solid color-mix(in srgb,#a78bfa 48%,var(--line));box-shadow:inset 0 0 12px #8b5cf610,0 0 10px #8b5cf610}
 .secondary:hover{background:color-mix(in srgb,#8b5cf6 15%,var(--panel));border-color:#a78bfa;box-shadow:0 0 13px #8b5cf630}
 .danger{background:color-mix(in srgb,#fb536b 10%,var(--panel));color:#ff8294;border:1px solid #fb536b75;box-shadow:0 0 12px #fb536b18}
 #scheduleTab{--tab-neon:#55a9ff}
+#weeklyPlanTab{--tab-neon:#f3a84b}
 #studyTab{--tab-neon:#39d6ad}
 #analysisTab{--tab-neon:#a879ff}
 .tab{border-color:color-mix(in srgb,var(--tab-neon,#a879ff) 42%,var(--line));background:color-mix(in srgb,var(--tab-neon,#a879ff) 7%,var(--panel));box-shadow:inset 0 0 12px color-mix(in srgb,var(--tab-neon,#a879ff) 8%,transparent),0 0 10px color-mix(in srgb,var(--tab-neon,#a879ff) 10%,transparent)}
 .tab.active{background:color-mix(in srgb,var(--tab-neon,#a879ff) 19%,var(--panel));color:var(--tab-neon,#c5aaff);border-color:var(--tab-neon,#a879ff);box-shadow:inset 0 0 14px color-mix(in srgb,var(--tab-neon,#a879ff) 12%,transparent),0 0 15px color-mix(in srgb,var(--tab-neon,#a879ff) 28%,transparent)}
 main{max-width:1500px;margin:auto;padding:23px}.topline{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:17px}
+.page-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;flex:1;min-width:0}.page-heading-copy{min-width:0}
+.profile-greeting{display:flex;align-items:center;gap:9px;min-width:0;max-width:42%;flex:0 1 auto}
+.profile-avatar-button{position:relative;flex:0 0 48px;width:48px;height:48px;padding:0;border-radius:50%;overflow:visible;background:var(--soft);border:1px solid color-mix(in srgb,#a78bfa 65%,var(--line));box-shadow:0 0 0 2px color-mix(in srgb,#8b5cf6 15%,transparent),0 0 13px color-mix(in srgb,#8b5cf6 30%,transparent)}
+.profile-avatar-button:hover{transform:scale(1.04)}
+.profile-avatar-art{display:block;width:100%;height:100%;overflow:hidden;border-radius:50%}.profile-avatar-art svg,.profile-avatar-art img{display:block;width:100%;height:100%;object-fit:cover}
+.profile-avatar-camera{position:absolute;right:-2px;bottom:-2px;width:18px;height:18px;display:grid;place-items:center;border:1px solid var(--panel);border-radius:50%;background:#8b5cf6;color:white}.profile-avatar-camera svg{width:11px;height:11px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.profile-greeting-copy{display:flex;flex-direction:column;min-width:90px;max-width:220px;line-height:1.25}.profile-greeting-copy span{overflow:hidden;color:var(--muted);font-size:12px;text-overflow:ellipsis;white-space:nowrap}.profile-greeting-copy strong{overflow:hidden;color:var(--ink);font-size:14px;text-overflow:ellipsis;white-space:nowrap}
 h1{font-size:25px;margin:0 0 4px;letter-spacing:-.6px}.sub,.muted{color:var(--muted)}.actions,.tabs{display:flex;gap:8px;flex-wrap:wrap}
 .tabs{margin-bottom:15px;align-items:center}.tabs .tab.active{background:color-mix(in srgb,var(--tab-neon,#a879ff) 22%,var(--panel));color:var(--tab-neon,#d9caff);border-color:var(--tab-neon,#a879ff);box-shadow:inset 0 0 18px color-mix(in srgb,var(--tab-neon,#a879ff) 18%,transparent),0 0 7px color-mix(in srgb,var(--tab-neon,#a879ff) 65%,transparent),0 0 20px color-mix(in srgb,var(--tab-neon,#a879ff) 38%,transparent)}
 #scheduleActions{margin-left:auto}
 #editTableBtn{width:145px;white-space:nowrap}
+.mobile-page-menu{display:none;color:var(--tab-neon,#55a9ff);border-color:var(--tab-neon,#55a9ff);background:color-mix(in srgb,var(--tab-neon,#55a9ff) 22%,var(--panel));box-shadow:inset 0 0 18px color-mix(in srgb,var(--tab-neon,#55a9ff) 18%,transparent),0 0 7px color-mix(in srgb,var(--tab-neon,#55a9ff) 65%,transparent),0 0 20px color-mix(in srgb,var(--tab-neon,#55a9ff) 38%,transparent);transition:border-color .18s,box-shadow .18s}.mobile-page-menu:focus-visible{outline:none;box-shadow:inset 0 0 14px color-mix(in srgb,var(--tab-neon,#55a9ff) 22%,transparent),0 0 9px color-mix(in srgb,var(--tab-neon,#55a9ff) 75%,transparent),0 0 21px color-mix(in srgb,var(--tab-neon,#55a9ff) 45%,transparent)}.mobile-page-menu option{background:var(--panel);color:var(--ink)}
 .panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);overflow:hidden}
+.weekly-plan-panel{padding:17px}
+.weekly-plan-table-wrap{overflow-x:auto}
+.weekly-plan-table{width:100%;border-collapse:separate;border-spacing:0;table-layout:fixed}
+.weekly-plan-table th,.weekly-plan-table td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left}
+.weekly-plan-table th{background:var(--soft);color:var(--muted);font-size:12px;font-weight:750}
+.weekly-plan-table th:first-child,.weekly-plan-table td:first-child{width:66px;text-align:center}
+.weekly-plan-table th:nth-child(2),.weekly-plan-table td:nth-child(2){width:72px;text-align:center}
+.weekly-plan-table th:nth-child(3),.weekly-plan-table td:nth-child(3){width:190px}
+.weekly-plan-row{transition:background .16s,color .16s}
+.weekly-plan-row.completed{background:color-mix(in srgb,#39d6ad 13%,var(--panel))}
+.weekly-plan-row.missed{background:color-mix(in srgb,#fb536b 12%,var(--panel));color:color-mix(in srgb,#fb536b 75%,var(--ink))}
+.weekly-plan-check{width:18px;height:18px;accent-color:#21a68a;cursor:pointer}
+.weekly-plan-week-prefix{display:none}
+.weekly-plan-plan-cell{display:flex;align-items:center;gap:8px;min-width:0}
+.weekly-plan-preview{display:block;min-width:0;flex:1;overflow:hidden;padding:5px 2px;border:0;background:none;color:var(--ink);text-align:left;text-overflow:ellipsis;white-space:nowrap;font-weight:500;box-shadow:none}
+.weekly-plan-preview:hover{transform:none;background:transparent;color:var(--accent)}
+.weekly-plan-empty{color:var(--muted);font-style:italic}
+.weekly-plan-edit-button{padding:6px 9px;flex:0 0 auto}
+.weekly-plan-editor{display:flex;align-items:center;gap:8px;width:100%}
+.weekly-plan-editor textarea{min-height:40px;max-height:120px;resize:vertical}
+.weekly-plan-editor-actions{display:flex;gap:6px}
+.weekly-plan-status{font-size:11px;color:var(--muted);margin-top:12px}
+.weekly-plan-modal{width:min(700px,100%)}
+.weekly-plan-modal h2{display:flex;flex-direction:column;gap:4px}
+.weekly-plan-modal-week{font-size:24px;line-height:1.2}
+.weekly-plan-modal-dates{font-size:17px;font-weight:600;color:var(--muted)}
+.weekly-plan-modal-content{white-space:pre-wrap;overflow-wrap:anywhere;max-height:55vh;overflow:auto;padding:14px;background:var(--soft);border:1px solid var(--line);border-radius:9px;line-height:1.6}
+.weekly-plan-modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:14px}
+@media(max-width:760px){.weekly-plan-panel{padding:10px}.weekly-plan-table-wrap{overflow:visible}.weekly-plan-table,.weekly-plan-table tbody{display:block;width:100%}.weekly-plan-table thead{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}.weekly-plan-table tr{display:grid;grid-template-columns:36px minmax(0,1fr);padding:8px 10px;margin:0 0 9px;border:1px solid var(--line);border-radius:11px;background:var(--panel)}.weekly-plan-table tr.completed{background:color-mix(in srgb,#39d6ad 13%,var(--panel));border-color:#39d6ad55}.weekly-plan-table tr.missed{background:color-mix(in srgb,#fb536b 12%,var(--panel));border-color:#fb536b55}.weekly-plan-table th,.weekly-plan-table td{width:auto!important;padding:4px 5px;border:0;background:none}.weekly-plan-table td:first-child{grid-column:1;grid-row:1/span 2;display:flex;align-items:center;justify-content:center}.weekly-plan-table tbody th[scope=\"row\"]{grid-column:2;grid-row:1;text-align:left;font-size:15px;color:var(--ink)}.weekly-plan-table tbody th[scope=\"row\"]:before{content:\"Week \";color:var(--muted);font-size:12px;font-weight:650}.weekly-plan-table td:nth-child(3){grid-column:2;grid-row:2;font-size:12px;color:var(--muted)}.weekly-plan-table td:nth-child(4){grid-column:1/-1;padding:7px 3px 2px}.weekly-plan-plan-cell{gap:6px}.weekly-plan-preview{min-height:38px}.weekly-plan-edit-button{min-height:40px;padding:6px 9px}.weekly-plan-editor{display:grid;grid-template-columns:minmax(0,1fr);gap:7px}.weekly-plan-editor-actions{justify-content:flex-end}.weekly-plan-editor textarea{width:100%;min-height:76px}.weekly-plan-status{line-height:1.4}}
+@media(max-width:760px){.weekly-plan-table tr{grid-template-columns:minmax(0,1fr) 34px}.weekly-plan-table td:first-child{grid-column:2;grid-row:1;justify-content:flex-end}#weeklyPlanRows th{grid-column:1;grid-row:1;text-align:left;font-size:16px;font-weight:800}.weekly-plan-week-prefix{display:inline}.weekly-plan-table td:nth-child(3){grid-column:1/-1;grid-row:2}.weekly-plan-table td:nth-child(4){grid-column:1/-1;grid-row:3}}
 #schedule{min-width:900px;display:grid;grid-template-columns:70px repeat(7,minmax(110px,1fr))}.schedule-wrap{overflow:auto}
 .cell{border-right:1px solid var(--line);border-bottom:1px solid var(--line);min-height:42px;position:relative;padding:3px}
 .dayhead{height:48px;background:var(--soft);display:flex;align-items:center;justify-content:center;font-weight:750;color:var(--muted);position:sticky;top:0;z-index:2}
@@ -40,6 +80,11 @@ h1{font-size:25px;margin:0 0 4px;letter-spacing:-.6px}.sub,.muted{color:var(--mu
 
 .slot{cursor:pointer;background:var(--panel)}.slot:hover{background:var(--soft)}
 .slot{overflow:visible}
+.slot.drop-target{z-index:6}
+.slot.drop-target:after{content:"";position:absolute;z-index:6;top:2px;left:3px;right:3px;height:calc(50% - 2px);border:1px dashed color-mix(in srgb,#39d6ad 65%,transparent);border-radius:6px;background:color-mix(in srgb,#39d6ad 20%,transparent);pointer-events:none}
+.slot.drop-target[data-drop-minute="30"]:after{top:50%}
+body.dragging-activity .event{pointer-events:none}
+.table-edit-mode .event{cursor:grab}.table-edit-mode .event:active{cursor:grabbing}.table-edit-mode .event{touch-action:none;user-select:none}
 .event{position:absolute;z-index:4;left:3px;right:3px;top:2px;border-radius:9px;padding:5px 7px;overflow:visible;font-size:10px;line-height:1.22;border:1px solid color-mix(in srgb,var(--event-color) 95%,white);border-left:4px solid var(--event-color);background:color-mix(in srgb,var(--event-color) 24%,#111827);color:#f5f5ff;cursor:pointer;box-shadow:inset 0 0 9px color-mix(in srgb,var(--event-color) 10%,transparent),0 0 3px color-mix(in srgb,var(--event-color) 42%,transparent),0 0 7px color-mix(in srgb,var(--event-color) 22%,transparent);transition:filter .16s,box-shadow .16s,border-color .16s}
 .event:hover{filter:brightness(1.08);border-color:color-mix(in srgb,var(--event-color) 68%,white);box-shadow:inset 0 0 11px color-mix(in srgb,var(--event-color) 13%,transparent),0 0 4px color-mix(in srgb,var(--event-color) 55%,transparent),0 0 10px color-mix(in srgb,var(--event-color) 30%,transparent)}
 .event-heading{display:flex;align-items:center;gap:5px;min-width:0;font-size:11px;font-weight:750;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 0 3px color-mix(in srgb,var(--event-color) 28%,transparent)}
@@ -62,10 +107,20 @@ body:not(.dark) .event-time{color:#4c5870}
 .breakdown-row{background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:11px 12px;margin:10px 0}
 .breakdown-top{display:flex;justify-content:space-between;align-items:center;gap:10px;font-weight:700}
 .breakdown-name{display:flex;align-items:center;gap:9px;min-width:0}
+.breakdown-toggle{display:inline-flex;align-items:center;gap:6px;padding:2px 0;background:none;border:0;color:var(--ink);font:inherit;font-weight:700;box-shadow:none;text-align:left}
+.breakdown-toggle:hover{transform:none;background:transparent;color:var(--accent)}
+.breakdown-chevron{font-size:10px;color:var(--muted);transition:transform .16s}
+.breakdown-toggle[aria-expanded="true"] .breakdown-chevron{transform:rotate(180deg)}
 .breakdown-value{white-space:nowrap;font-variant-numeric:tabular-nums}
 .breakdown-value em{font-style:normal;color:var(--accent);margin-left:5px}
 .breakdown-track{height:5px;border-radius:10px;background:var(--line);overflow:hidden;margin-top:9px}
 .breakdown-fill{height:100%;border-radius:10px}
+.breakdown-details{display:grid;gap:6px;margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
+.breakdown-activity{display:grid;grid-template-columns:minmax(100px,1.3fr) minmax(150px,1fr) auto;gap:10px;align-items:center;padding:7px 9px;border-radius:8px;background:var(--panel);font-size:12px}
+.breakdown-activity-name{font-weight:650;overflow-wrap:anywhere}
+.breakdown-activity-time{color:var(--muted);font-variant-numeric:tabular-nums}
+.breakdown-activity-duration{white-space:nowrap;font-weight:700}
+.breakdown-empty{font-size:12px;color:var(--muted)}
 .category-icon{width:25px;height:25px;display:inline-flex;align-items:center;justify-content:center;border-radius:7px;background:var(--line);font-size:15px}
 .month-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}
 .chart-legend{display:flex;gap:16px;flex-wrap:wrap;color:var(--muted);font-size:12px;margin:8px 0}
@@ -81,52 +136,196 @@ body:not(.dark) .event-time{color:#4c5870}
 .study-entry button{height:40px}
 .study-summary{display:flex;gap:12px;flex-wrap:wrap;margin-top:12px}
 .study-summary .metric{flex:1;min-width:140px}
-@media(max-width:700px){.study-entry{grid-template-columns:1fr}.study-entry button{width:100%}.month-toolbar{align-items:flex-start}}
+.study-summary .metric.wasted{border-color:#fb536b55;box-shadow:inset 0 0 18px #fb536b0a,0 0 12px #fb536b12}
+.study-summary .metric.wasted .num{color:#fb7185;text-shadow:0 0 13px #fb536b35}
+.study-summary .metric.extra{border-color:#39d6ad55;box-shadow:inset 0 0 18px #39d6ad0a,0 0 12px #39d6ad12}
+.study-summary .metric.extra .num{color:#39d6ad;text-shadow:0 0 13px #39d6ad35}
+@media(max-width:760px){.study-entry{grid-template-columns:1fr}.study-entry button{width:100%}.month-toolbar{align-items:flex-start}}
+.study-date-wrap{position:relative}
+.study-date-control{display:flex;gap:6px}
+.study-date-control input{min-width:0;cursor:default}
+.study-calendar-button{width:42px;flex:0 0 42px;padding:8px;display:grid;place-items:center}
+.study-entry .study-calendar-button{height:42px}
+.study-calendar-button svg{width:18px;height:18px}
+.study-calendar{position:absolute;z-index:8;left:0;top:calc(100% + 6px);width:min(320px,calc(100vw - 40px));padding:14px;background:var(--panel);border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 32px #0004}
+.study-calendar-header{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px}
+.study-calendar-header strong{font-size:14px}
+.study-calendar-nav{width:34px;height:34px;padding:0;background:var(--soft);color:var(--ink);border-color:var(--line)}
+.study-entry .study-calendar-nav{height:34px}
+.study-calendar-weekdays,.study-calendar-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center}
+.study-calendar-weekdays{margin-bottom:5px;color:var(--muted);font-size:11px;font-weight:700}
+.study-calendar-day{position:relative;width:100%;aspect-ratio:1;padding:0;border-radius:50%;background:transparent;color:var(--ink);border-color:transparent}
+.study-calendar-day:hover:not(:disabled){transform:none;background:var(--soft)}
+.study-calendar-day.today{background:color-mix(in srgb,#39d6ad 20%,var(--panel));border-color:#39d6ad;color:var(--ink);box-shadow:0 0 12px #39d6ad25}
+.study-calendar-day.past,.study-calendar-day.future{opacity:.5}
+.study-calendar-day.before-start{opacity:.35}
+.study-calendar-day.tracking-start{border:2px solid #39d6ad;font-weight:800}
+.study-calendar-day.missing{background:color-mix(in srgb,#fb536b 12%,var(--panel));border-color:#fb536b66;color:#d94d64;opacity:.76}
+.study-calendar-day.has-entry:after{content:"";position:absolute;bottom:3px;width:4px;height:4px;border-radius:50%;background:#39d6ad}
+.study-calendar-day.selected{outline:2px solid var(--accent);outline-offset:1px}
+.study-calendar-day:disabled{cursor:not-allowed}
+.study-calendar-hint{margin-top:10px;color:var(--muted);font-size:11px}
+.study-start-hint{margin:6px 0 0;color:var(--muted);font-size:11px}
+.study-start-hint.active{color:#176b51}
 
 .backdrop{position:fixed;inset:0;background:#0009;display:none;align-items:center;justify-content:center;padding:15px;z-index:10}.backdrop.open{display:flex}
 .modal{width:min(460px,100%);background:var(--panel);color:var(--ink);border-radius:15px;padding:21px;box-shadow:0 20px 60px #0005;max-height:94vh;overflow:auto}
 .modal h2{margin:0 0 15px}.field{margin:12px 0}.field label{display:block;font-weight:650;margin-bottom:6px;color:var(--muted)}
 input,select,textarea{width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--soft);color:var(--ink);font:inherit}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.checkline{display:flex;align-items:center;gap:9px;margin:13px 0}.checkline input{width:auto}
+.end-time-control{display:flex;align-items:center;gap:8px}.end-time-control #endTime,.end-time-display{flex:1;min-width:0}.end-time-display{padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--soft);color:var(--ink);font:inherit}.end-time-control .checkline{margin:0;white-space:nowrap;font-size:12px}
 .modal-actions{display:flex;justify-content:space-between;gap:8px;margin-top:17px}.right{display:flex;gap:8px}
-@media(max-width:700px){header{padding:14px}main{padding:15px 10px}.cards{grid-template-columns:1fr}.analysis-layout{grid-template-columns:1fr}h1{font-size:22px}}
+.login-screen{display:none;min-height:100vh;place-items:center;padding:24px;background:radial-gradient(ellipse at top,color-mix(in srgb,#8b5cf6 12%,var(--bg)),var(--bg) 62%)}
+body.needs-login>header,body.needs-login>main,body.needs-login>.backdrop{display:none!important}
+body.needs-login #loginScreen{display:grid}
+.login-card{width:min(470px,100%);padding:clamp(22px,5vw,34px);background:var(--panel);border:1px solid color-mix(in srgb,#8b5cf6 28%,var(--line));border-radius:20px;box-shadow:var(--shadow),0 0 32px #8b5cf61a}
+.login-brand{margin-bottom:22px;font-size:22px}.login-brand .brand-icon{width:32px;height:32px}
+.login-card h1{margin:0 0 7px;font-size:25px}.login-description{margin:0 0 22px;color:var(--muted);line-height:1.55}
+.login-card .field{margin:15px 0}.login-card .field label,.avatar-field legend{color:var(--ink);font-size:13px;font-weight:700}
+.avatar-field{min-width:0;margin:17px 0 20px;padding:0;border:0}.avatar-field legend{margin-bottom:8px}
+.avatar-choices{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.avatar-choice{position:relative;display:flex;align-items:center;gap:12px;min-height:86px;padding:10px;border:1px solid var(--line);border-radius:13px;background:var(--soft);color:var(--ink);cursor:pointer;transition:border-color .18s,box-shadow .18s,background .18s}
+.avatar-choice input{position:absolute;width:1px;height:1px;opacity:0}
+.avatar-choice-art{display:block;width:58px;height:58px;flex:0 0 58px}.avatar-choice-art svg{display:block;width:100%;height:100%}
+.avatar-choice-name{font-weight:700}.avatar-choice.selected{border-color:#a879ff;background:color-mix(in srgb,#8b5cf6 12%,var(--panel));box-shadow:inset 0 0 15px #8b5cf61a,0 0 12px #8b5cf635}
+.avatar-choice:focus-within{outline:2px solid #a879ff;outline-offset:2px}
+.login-submit{width:100%;min-height:48px;margin-top:4px}.login-error{min-height:18px;margin:8px 0 0;color:#fb536b;font-size:12px}
+.profile-photo-input{display:none!important}
+.welcome-screen{position:fixed;z-index:1000;inset:0;display:none;place-items:center;padding:24px;background:radial-gradient(ellipse at top,color-mix(in srgb,#8b5cf6 14%,var(--bg)),var(--bg) 66%)}
+body.welcome-loading #welcomeScreen{display:grid}
+body.welcome-loading>header,body.welcome-loading>main,body.welcome-loading>.backdrop,body.welcome-loading #loginScreen{display:none!important}
+.welcome-card{width:min(460px,100%);padding:clamp(24px,6vw,42px);text-align:center;background:var(--panel);border:1px solid color-mix(in srgb,#8b5cf6 28%,var(--line));border-radius:22px;box-shadow:var(--shadow),0 0 36px #8b5cf61a;animation:welcome-appear .35s ease-out both}
+.welcome-brand{display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:25px;font-size:24px;font-weight:800;letter-spacing:-.5px}
+.welcome-brand .brand-icon{width:42px;height:42px;filter:drop-shadow(0 0 10px #8b5cf64d)}
+.welcome-avatar{width:76px;height:76px;margin:0 auto 13px;overflow:hidden;border:2px solid #a879ff;border-radius:50%;box-shadow:0 0 0 5px #8b5cf61c,0 0 22px #8b5cf64d}
+.welcome-avatar svg,.welcome-avatar img{display:block;width:100%;height:100%;object-fit:cover}
+.welcome-card h1{margin:0 0 9px;font-size:clamp(23px,5vw,30px);line-height:1.2}
+.welcome-description{margin:0 auto 24px;max-width:340px;color:var(--muted);line-height:1.55}
+.welcome-progress{width:112px;height:4px;margin:0 auto 10px;overflow:hidden;border-radius:99px;background:var(--soft)}
+.welcome-progress span{display:block;width:40%;height:100%;border-radius:inherit;background:linear-gradient(90deg,#8b5cf6,#4f72e8);animation:welcome-load 1.1s ease-in-out infinite}
+.welcome-loading-label{color:var(--muted);font-size:11px}
+@keyframes welcome-appear{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+@keyframes welcome-load{from{transform:translateX(-120%)}to{transform:translateX(280%)}}
+@media(prefers-reduced-motion:reduce){.welcome-card{animation:none}.welcome-progress span{animation:none;width:100%}}
+@media(max-width:760px){header{padding:14px}main{padding:15px 10px}.cards{grid-template-columns:1fr}.analysis-layout{grid-template-columns:1fr}h1{font-size:22px}}
+@media(max-width:760px){.page-heading{width:100%;gap:7px}.profile-greeting{gap:6px;max-width:44%}.profile-avatar-button{flex-basis:42px;width:42px;height:42px}.profile-greeting-copy{max-width:37vw}.profile-greeting-copy span{font-size:10px}.profile-greeting-copy strong{font-size:12px}.login-screen{padding:16px}.login-card{padding:22px}}
+@media(max-width:760px){.breakdown-activity{grid-template-columns:1fr auto}.breakdown-activity-time{grid-column:1/-1;grid-row:2}}
+@media(max-width:760px){
+ header{flex-wrap:nowrap;padding:10px 14px}
+ header>.actions{width:auto;display:flex;gap:7px}
+ header>.actions button.icon-button{width:42px;min-width:42px;height:42px;min-height:42px}
+ main{padding:14px 10px}
+ .topline{align-items:flex-start;margin-bottom:14px}
+ .topline h1{font-size:22px}
+ .topline>.actions{display:none}
+ .topline>.actions button{flex:1;min-height:44px}
+ .tabs{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;margin-bottom:12px}
+ .tabs>.tab{display:none}
+ .mobile-page-menu{display:block;grid-column:1/-1;min-width:0;min-height:44px;font-weight:700}
+ #scheduleActions{grid-column:1/-1;width:100%;margin-left:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ #scheduleActions button{width:100%;max-width:none;min-height:44px}
+ #editTableBtn{grid-column:1/-1}
+ .panel.section{padding:14px}
+ .breakdown-top{align-items:flex-start}
+ .breakdown-value{font-size:12px}
+ .breakdown-activity{grid-template-columns:minmax(0,1fr) auto;gap:4px 8px}
+ .breakdown-activity-time{grid-column:1/-1;grid-row:2}
+ .study-entry{grid-template-columns:minmax(0,1fr);gap:10px}
+ .study-entry button{width:100%;min-height:44px}
+ .study-summary{display:grid;grid-template-columns:1fr;gap:8px}
+ .study-summary .metric{min-width:0;padding:13px}
+ .month-toolbar{align-items:flex-start}
+ .month-toolbar input{width:100%;max-width:none!important}
+ .study-calendar{width:min(320px,calc(100vw - 44px));padding:12px}
+ .study-calendar-days{gap:2px}
+ .study-calendar-day{min-height:38px}
+ .study-calendar-day.has-entry:after{bottom:2px}
+ .study-date-control{gap:6px}
+ .study-date-control input{flex:1}
+ .grid2{grid-template-columns:1fr;gap:0}
+ .modal{padding:17px}
+ .modal-actions{flex-wrap:wrap}
+ .modal-actions>.right{width:100%;justify-content:flex-end}
+ .weekly-plan-modal-actions{flex-wrap:wrap}
+ .weekly-plan-modal-actions button{flex:1;min-height:44px}
+ .chart-legend{gap:10px}
+ .legend{font-size:11px}
+}
 
 .editing-hint{font-size:11px;color:var(--muted);margin-left:8px}
 .event-note-popover{position:absolute;left:0;top:calc(100% + 5px);z-index:20;min-width:150px;max-width:230px;padding:9px 11px;border:1px solid color-mix(in srgb,var(--event-color) 65%,white);border-radius:9px;background:#171d2b;color:#f5f6ff;box-shadow:0 8px 24px #0005;white-space:normal;font-size:11px;line-height:1.4;display:none}
 .event.note-open .event-note-popover{display:block}
 .event.no-note{cursor:default}
-#editTableBtn.editing{background:#312456;color:#d8c8ff;border-color:#a78bfa;box-shadow:0 0 14px #8b5cf650}
-@page{size:A4 landscape;margin:7mm}
+#editTableBtn.editing{background:#123b32;color:#8df2c8;border-color:#39d6ad;box-shadow:0 0 14px #39d6ad35}
+body:not(.dark) #editTableBtn.editing{background:color-mix(in srgb,#39d6ad 13%,var(--panel));color:#176b51;border-color:color-mix(in srgb,#39d6ad 58%,var(--line));box-shadow:inset 0 0 12px #39d6ad12,0 0 10px #39d6ad20}
+body.dark #editTableBtn.editing{background:#123b32;color:#8df2c8;border-color:#39d6ad;box-shadow:0 0 14px #39d6ad35}
+@page{size:A4 landscape;margin:5mm}
 @media print{
-  html,body{width:100%;height:auto;background:#fff!important;color:#111!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-  header,.tabs,.actions,.note,.legend,.sub,.backdrop,#analysisPage,#studyPage{display:none!important}
-  main{max-width:none;width:100%;margin:0;padding:0}
-  .topline{display:block;margin:0 0 5mm}
-  #pageTitle{display:block!important;font-size:18pt;color:#111!important;margin:0 0 3mm}
-  #schedulePage{display:block!important;border:0!important;box-shadow:none!important;overflow:visible!important}
-  .schedule-wrap{overflow:visible!important;height:645px!important}
-  #schedule{width:116.28%!important;min-width:0!important;grid-template-columns:14mm repeat(7,minmax(0,1fr))!important;transform:scale(.86);transform-origin:top left}
-  #schedule .cell{min-width:0!important;min-height:42px!important;padding:2px!important}
-  #schedule .dayhead{height:34px!important;min-height:34px!important;font-size:9pt}
+  *,*::before,*::after{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
+  html,body{width:287mm!important;height:200mm!important;min-height:200mm!important;margin:0!important;padding:0!important;overflow:hidden!important;background:var(--bg)!important;color:var(--ink)!important}
+  #welcomeScreen,#loginScreen,#profileGreeting,header,.tabs,.actions,.note,.legend,.sub,.backdrop,.backdrop.open,#analysisPage,#studyPage,#weeklyPlanPage{display:none!important}
+  main{box-sizing:border-box;max-width:none;width:287mm;height:200mm;margin:0;padding:0;overflow:hidden}
+  .topline{display:block;height:8mm;overflow:hidden;margin:0 0 1mm;padding:0}
+  #pageTitle{display:block!important;font-size:16pt;line-height:7mm;color:var(--ink)!important;margin:0!important}
+  #schedulePage{display:block!important;height:auto;border:0!important;border-radius:0!important;background:var(--panel)!important;color:var(--ink)!important;box-shadow:none!important;overflow:visible!important;break-inside:avoid!important;page-break-inside:avoid!important;page-break-after:avoid!important}
+  .schedule-wrap{width:100%;overflow:visible!important;height:var(--print-grid-height,720px)!important;break-inside:avoid!important;page-break-inside:avoid!important}
+  #schedule{width:calc(100% / var(--print-scale,1))!important;min-width:0!important;grid-template-columns:14mm repeat(7,minmax(0,1fr))!important;transform:scale(var(--print-scale,1));transform-origin:top left;break-inside:avoid!important;page-break-inside:avoid!important}
+  #schedule .cell{min-width:0!important;min-height:42px!important;padding:2px!important;background:var(--panel)!important;color:var(--muted)!important;break-inside:avoid!important;page-break-inside:avoid!important}
+  #schedule .dayhead,#schedule .timehead{background:var(--soft)!important}
+  #schedule .dayhead{height:34px!important;min-height:34px!important;font-size:9pt;color:var(--ink)!important}
   #schedule .timehead{font-size:7pt!important}
-  #schedule .event{font-size:7pt!important;padding:3px!important;box-shadow:none!important}
+  #schedule .slot{background:var(--panel)!important}
+  #schedule .event{font-size:7pt!important;padding:3px!important}
   #schedule .event-heading{font-size:7pt!important}
   #schedule .event-time{font-size:6pt!important}
-  #schedule .event-note-popover{display:none!important}
+  #schedule .event-note-popover,#schedule .slot.drop-target:after{display:none!important}
 }
 
 </style></head>
-<body>
-<header><div class="brand"><svg class="brand-icon" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><defs><linearGradient id="brand-icon-gradient" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#8b5cf6"/><stop offset="1" stop-color="#4f72e8"/></linearGradient></defs><rect x="13" y="17" width="38" height="34" rx="6" fill="url(#brand-icon-gradient)"/><path d="M13 26h38" stroke="white" stroke-width="4"/><path d="M23 12v10M41 12v10" stroke="#8b5cf6" stroke-width="5" stroke-linecap="round"/><path d="m23 38 6 6 12-12" fill="none" stroke="white" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="brand-my">My</span><span>Schedule</span></div><div class="actions"><button class="secondary" id="themeBtn">🌙 Dark mode</button><button class="secondary" id="printBtn">Print</button></div></header>
+<body class="welcome-loading">
+<section id="welcomeScreen" class="welcome-screen" role="status" aria-live="polite" aria-label="Loading My Schedule">
+ <div class="welcome-card">
+  <div class="welcome-brand"><svg class="brand-icon" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><defs><linearGradient id="welcome-brand-gradient" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#8b5cf6"/><stop offset="1" stop-color="#4f72e8"/></linearGradient></defs><rect x="13" y="17" width="38" height="34" rx="6" fill="url(#welcome-brand-gradient)"/><path d="M13 26h38" stroke="white" stroke-width="4"/><path d="M23 12v10M41 12v10" stroke="#8b5cf6" stroke-width="5" stroke-linecap="round"/><path d="m23 38 6 6 12-12" fill="none" stroke="white" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="brand-my">My</span><span>Schedule</span></div>
+  <div class="welcome-avatar hidden" id="welcomeAvatar"></div>
+  <h1 id="welcomeTitle">Welcome to My Schedule</h1>
+  <p class="welcome-description">Plan your week, track your study hours, and see your progress in one place.</p>
+  <div class="welcome-progress" aria-hidden="true"><span></span></div>
+  <div class="welcome-loading-label">Loading your schedule…</div>
+ </div>
+</section>
+<section id="loginScreen" class="login-screen hidden">
+ <form id="loginForm" class="login-card">
+  <div class="brand login-brand"><svg class="brand-icon" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><defs><linearGradient id="login-brand-gradient" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#8b5cf6"/><stop offset="1" stop-color="#4f72e8"/></linearGradient></defs><rect x="13" y="17" width="38" height="34" rx="6" fill="url(#login-brand-gradient)"/><path d="M13 26h38" stroke="white" stroke-width="4"/><path d="M23 12v10M41 12v10" stroke="#8b5cf6" stroke-width="5" stroke-linecap="round"/><path d="m23 38 6 6 12-12" fill="none" stroke="white" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="brand-my">My</span><span>Schedule</span></div>
+  <h1>Build your study rhythm</h1>
+  <p class="login-description">Plan your week, track your study hours, and see your progress in one place.</p>
+  <div class="field"><label for="profileNameInput">Your name</label><input id="profileNameInput" name="name" maxlength="60" autocomplete="name" placeholder="Enter your name" required></div>
+  <div class="field"><label for="profileStreamInput">Study stream</label><select id="profileStreamInput" name="stream" required><option value="" disabled selected>Choose your stream</option><option value="bio">Bio</option><option value="maths">Maths</option></select></div>
+  <fieldset class="avatar-field"><legend>Choose an avatar</legend><div class="avatar-choices">
+   <label class="avatar-choice"><input type="radio" name="profileAvatar" value="boy" required><span class="avatar-choice-art"><svg id="boyAvatarSvg" viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="40" fill="#dbeafe"/><path d="M12 79c2-15 12-23 28-23s26 8 28 23" fill="#4f72e8"/><path d="M32 51h16v14H32z" fill="#f3bd91"/><ellipse cx="40" cy="35" rx="20" ry="23" fill="#f5c9a5"/><path d="M20 35c-2-18 7-27 21-27 15 0 22 10 19 27l-5-8c-7 1-16-2-22-8-2 8-7 13-13 16Z" fill="#34415b"/><circle cx="33" cy="37" r="1.7" fill="#273247"/><circle cx="47" cy="37" r="1.7" fill="#273247"/><path d="M35 46q5 4 10 0" fill="none" stroke="#a95754" stroke-width="2" stroke-linecap="round"/><path d="m32 58 8 7 8-7" fill="#fff"/></svg></span><span class="avatar-choice-name">Boy</span></label>
+   <label class="avatar-choice"><input type="radio" name="profileAvatar" value="girl" required><span class="avatar-choice-art"><svg id="girlAvatarSvg" viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="40" fill="#fce7f3"/><path d="M12 79c2-15 12-23 28-23s26 8 28 23" fill="#d76ca8"/><path d="M32 51h16v14H32z" fill="#f3bd91"/><path d="M18 39c-2-20 6-31 22-31 17 0 24 12 22 33l-4 19-11-10H32L21 62Z" fill="#493448"/><ellipse cx="40" cy="35" rx="18" ry="22" fill="#f5c9a5"/><path d="M22 29c2-15 11-21 21-19 8 1 14 7 16 17-9 1-17-3-22-9-3 6-8 9-15 11Z" fill="#493448"/><circle cx="34" cy="37" r="1.7" fill="#273247"/><circle cx="46" cy="37" r="1.7" fill="#273247"/><path d="M35 46q5 4 10 0" fill="none" stroke="#a95754" stroke-width="2" stroke-linecap="round"/><path d="m32 58 8 7 8-7" fill="#fff"/></svg></span><span class="avatar-choice-name">Girl</span></label>
+  </div></fieldset>
+  <button type="submit" class="primary login-submit">Log in</button>
+  <p class="login-error" id="loginError" role="alert"></p>
+  <p class="muted" style="margin:12px 0 0;font-size:11px">Your profile is saved only in this browser.</p>
+ </form>
+</section>
+<header><div class="brand"><svg class="brand-icon" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><defs><linearGradient id="brand-icon-gradient" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#8b5cf6"/><stop offset="1" stop-color="#4f72e8"/></linearGradient></defs><rect x="13" y="17" width="38" height="34" rx="6" fill="url(#brand-icon-gradient)"/><path d="M13 26h38" stroke="white" stroke-width="4"/><path d="M23 12v10M41 12v10" stroke="#8b5cf6" stroke-width="5" stroke-linecap="round"/><path d="m23 38 6 6 12-12" fill="none" stroke="white" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="brand-my">My</span><span>Schedule</span></div><div class="actions"><button class="secondary icon-button" id="themeBtn" type="button" aria-label="Switch to dark mode" title="Switch theme"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg></button><button class="secondary icon-button" id="printBtn" type="button" aria-label="Print schedule" title="Print"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 14h12v7H6zM18 12h.01"/></svg></button></div></header>
 <main>
- <div class="topline"><div><h1 id="pageTitle">Weekly schedule</h1><div class="sub" id="pageSub">Plan your week, one activity at a time.</div></div><div class="actions"><button class="primary hidden" id="addBtn">＋ Add activity</button><button class="secondary hidden" id="clearBtn">Clear schedule</button></div></div>
+ <div class="topline"><div class="page-heading"><div class="page-heading-copy"><h1 id="pageTitle">Weekly schedule</h1><div class="sub" id="pageSub">Plan your week, one activity at a time.</div></div><div class="profile-greeting hidden" id="profileGreeting"><button type="button" class="profile-avatar-button" id="profileAvatarButton" aria-label="Change profile photo" title="Change profile photo"><span class="profile-avatar-art" id="profileAvatarArt"></span><span class="profile-avatar-camera"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h3l1.5-2h7L17 7h3a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2Z"/><circle cx="12" cy="13" r="3.5"/></svg></span></button><div class="profile-greeting-copy"><span id="profileGreetingMessage"></span><strong id="profileGreetingName"></strong></div></div></div><div class="actions" id="scheduleTools"><button class="primary hidden" id="addBtn">＋ Add activity</button><button class="secondary hidden" id="clearBtn">Clear schedule</button></div></div>
  <div class="tabs">
+  <select class="mobile-page-menu" id="mobilePageMenu" aria-label="Go to page"><option value="schedule">📅 Schedule</option><option value="weeklyPlan">🗓️ Weekly Plan</option><option value="study">📚 Study Hours</option><option value="analysis">📊 Analysis</option></select>
   <button class="secondary tab active" id="scheduleTab">📅 Schedule</button>
+  <button class="secondary tab" id="weeklyPlanTab">🗓️ Weekly Plan</button>
   <button class="secondary tab" id="studyTab">📚 Study Hours</button>
   <button class="secondary tab" id="analysisTab">📊 Analysis</button>
   <div class="actions" id="scheduleActions"><button class="secondary" id="editTableBtn" aria-pressed="false">✎ Edit Table</button></div>
  </div>
  <section id="schedulePage" class="panel"><div class="schedule-wrap"><div id="schedule"></div></div><div class="legend"><span>View mode: select an activity to see its note. Choose Edit Table to add or change activities.</span></div></section>
+ <section id="weeklyPlanPage" class="panel weekly-plan-panel hidden">
+  <div class="topline"><div><div class="sub">Write a plan for each week and mark it complete when finished.</div></div></div>
+  <div class="weekly-plan-table-wrap"><table class="weekly-plan-table"><thead><tr><th scope="col">Done</th><th scope="col">Week</th><th scope="col">Starting date (Monday)</th><th scope="col">Plan</th></tr></thead><tbody id="weeklyPlanRows"></tbody></table></div>
+  <div class="weekly-plan-status">Completed weeks are green. An unchecked week turns red after Sunday has passed.</div>
+ </section>
  <section id="analysisPage" class="hidden">
   <div class="panel section breakdown-panel">
    <h2>Time Breakdown</h2>
@@ -142,23 +341,21 @@ input,select,textarea{width:100%;padding:10px;border:1px solid var(--line);borde
    <div class="month-toolbar"><div><h2 style="margin:0">Monthly work & free-time analysis</h2><div class="muted">Daily estimates from your repeating weekly timetable</div></div><input type="month" id="analysisMonth" style="max-width:190px"></div>
    <div class="chart-legend"><span><i style="background:#21a68a"></i>Scheduled work</span><span><i style="background:#a5adbd"></i>Unallocated time</span></div>
    <div id="monthlyWorkChart" class="chart-scroll"></div>
-   <div id="monthlyDayList" class="monthly-day-list"></div>
   </div>
-  <div class="panel section" style="margin-top:14px"><h2>Activity totals</h2><div id="totalsList" class="muted">No activities yet.</div></div>
  </section>
  <section id="studyPage" class="hidden">
   <div class="panel section">
    <h2>Study Hours</h2>
-   <p class="muted">Enter your study hours for a date. Compare your entered hours with the study time allocated to Combined Maths, Physics and Chemistry in that day's timetable.</p>
+   <p class="muted">Enter your study hours for a date. Compare your entered hours with the study time allocated to <span id="mathsSubjectName">Combined Maths</span>, Physics and Chemistry in that day's timetable.</p>
    <div class="study-entry">
-    <div class="field"><label for="studyDate">Date</label><input type="date" id="studyDate"></div>
-    <div class="field"><label for="studyEntered">Study hours</label><input type="number" id="studyEntered" min="0" max="24" step="0.25" placeholder="e.g. 4.5"></div>
+    <div class="field study-date-wrap" id="studyDateWrap"><label for="studyDate">Date</label><div class="study-date-control"><input type="text" id="studyDate" readonly aria-label="Selected study date"><button type="button" class="secondary study-calendar-button" id="studyCalendarBtn" aria-label="Choose a date" aria-expanded="false" aria-controls="studyDatePicker"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="M7 3v4M17 3v4M3 10h18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></div><div class="study-start-hint" id="studyStartHint"></div><div class="study-calendar hidden" id="studyDatePicker" role="dialog" aria-label="Choose a study date"><div class="study-calendar-header"><button type="button" class="secondary study-calendar-nav" id="studyCalendarPrev" aria-label="Previous month">‹</button><strong id="studyCalendarTitle"></strong><button type="button" class="secondary study-calendar-nav" id="studyCalendarNext" aria-label="Next month">›</button></div><div class="study-calendar-weekdays" aria-hidden="true"><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span><span>Su</span></div><div class="study-calendar-days" id="studyCalendarDays"></div><div class="study-calendar-hint">Tracking starts December 28, 2026. Earlier dates are unavailable; missing tracked days are red.</div></div></div>
+    <div class="field"><label for="studyEntered">Study hours</label><input type="number" id="studyEntered" min="0" max="24" step="0.25" placeholder="e.g. 4.5" required></div>
     <button class="primary" id="saveStudy">Save study hours</button>
    </div>
    <div class="chart-legend" style="margin-top:18px"><span><i style="background:#6574e8"></i>Studied hours</span><span><i style="background:#21a68a"></i>Study-task time in timetable</span></div>
    <div class="month-toolbar" style="margin-top:15px"><h2 style="margin:0">Monthly study comparison</h2><input type="month" id="studyMonth" style="max-width:190px"></div>
    <div id="studyLineChart" class="chart-scroll"></div>
-   <div class="study-summary" id="studySummary"></div>
+   <div class="study-summary cards" id="studySummary"></div>
   </div>
  </section>
  <div class="note">Saved automatically in this browser on this PC.</div>
@@ -166,9 +363,9 @@ input,select,textarea{width:100%;padding:10px;border:1px solid var(--line);borde
 <div class="backdrop" id="backdrop"><form class="modal" id="eventForm">
  <h2 id="modalTitle">Add activity</h2>
  <div class="field"><label for="eventName">Activity name</label><input id="eventName" maxlength="60" placeholder="e.g. Chemistry - Physical" required></div>
- <div class="field"><label for="eventCategory">Subject / activity type</label><select id="eventCategory"><option value="maths">📐 Combined Maths</option><option value="physics">⚛️ Physics</option><option value="chemistry">🧪 Chemistry</option><option value="other">🎯 Other Activities</option></select></div>
+ <div class="field"><label for="eventCategory">Subject / activity type</label><select id="eventCategory"><option id="mathsCategoryOption" value="maths">📐 Combined Maths</option><option value="physics">⚛️ Physics</option><option value="chemistry">🧪 Chemistry</option><option value="other">🎯 Other Activities</option></select></div>
  <div class="field"><label for="eventDay">Day</label><select id="eventDay"></select></div>
- <div class="grid2"><div class="field"><label for="startTime">Start time</label><input id="startTime" type="time" value="08:00" required></div><div class="field"><label for="endTime">End time</label><input id="endTime" type="time" value="09:00" required></div></div>
+ <div class="grid2"><div class="field"><label for="startTime">Start time</label><input id="startTime" type="time" value="08:00" required></div><div class="field"><label for="endTime">End time</label><div class="end-time-control"><input id="endTime" type="time" value="09:00" required><span class="end-time-display hidden" id="endOfDayDisplay">24:00</span><label class="checkline"><input id="endAtMidnight" type="checkbox">Use 24:00</label></div></div></div>
  <div class="field"><label for="eventColor">Activity color</label><select id="eventColor"><option value="#6475e8">Blue</option><option value="#21a68a">Green</option><option value="#ed9a42">Orange</option><option value="#c16bd4">Purple</option><option value="#e36b80">Pink</option><option value="#4b9fc7">Teal</option><option value="#28d8e8">Cyan</option></select></div>
  
  <div class="field"><label for="eventNotes">Notes (optional)</label><textarea id="eventNotes" rows="2" placeholder="Add a note..."></textarea></div>
@@ -181,24 +378,97 @@ input,select,textarea{width:100%;padding:10px;border:1px solid var(--line);borde
   <div class="modal-actions"><span></span><div class="right"><button type="button" class="secondary" id="cancelClearBtn">Cancel</button><button type="button" class="danger" id="confirmClearBtn">OK</button></div></div>
  </section>
 </div>
+<div class="backdrop" id="weeklyPlanBackdrop">
+ <section class="modal weekly-plan-modal" role="dialog" aria-modal="true" aria-labelledby="weeklyPlanModalTitle">
+  <h2 id="weeklyPlanModalTitle"><span class="weekly-plan-modal-week" id="weeklyPlanModalWeek"></span><span class="weekly-plan-modal-dates" id="weeklyPlanModalDates"></span></h2>
+  <div class="weekly-plan-modal-content" id="weeklyPlanModalContent"></div>
+  <div class="weekly-plan-modal-actions"><button type="button" class="secondary" id="closeWeeklyPlanBtn">Close</button><button type="button" class="primary" id="editWeeklyPlanFromModalBtn">✎ Edit plan</button></div>
+ </section>
+</div>
+<input id="profilePhotoInput" class="profile-photo-input" type="file" accept="image/*" aria-label="Choose a profile photo">
 <script>
 const days=["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],startHour=6,endHour=23,step=30;
 const $=id=>document.getElementById(id);
+const profileStorageKey="myScheduleProfile";let userProfile=null;
 let events=[];try{events=JSON.parse(localStorage.getItem("myScheduleEvents")||"[]")}catch(e){events=[]}
 let editingId=null;let tableEditMode=false;
+let activeDropSlot=null,activeDropMinute=null;
+let activeTouchDrag=null,ignoreScheduleClickUntil=0;
 function timeMin(t){let [h,m]=t.split(":").map(Number);return h*60+m}
+function timeString(minutes){return `${String(Math.floor(minutes/60)).padStart(2,"0")}:${String(minutes%60).padStart(2,"0")}`}
 function fmt(n){let h=Math.floor(n/60),m=n%60;return h?`${h}h${m?` ${m}m`:""}`:`${m}m`}
 function persist(){localStorage.setItem("myScheduleEvents",JSON.stringify(events));render();renderAnalysis()}
+function clearDropTarget(){if(activeDropSlot){activeDropSlot.classList.remove("drop-target");delete activeDropSlot.dataset.dropMinute}activeDropSlot=null;activeDropMinute=null}
+function endActivityDrag(){clearDropTarget();document.body.classList.remove("dragging-activity")}
+function updateDropTarget(slot,clientY){
+ const bounds=slot.getBoundingClientRect(),minute=clientY-bounds.top>=bounds.height/2?30:0;
+ if(activeDropSlot!==slot){clearDropTarget();activeDropSlot=slot;activeDropSlot.classList.add("drop-target")}
+ if(activeDropMinute!==minute){activeDropMinute=minute;slot.dataset.dropMinute=String(minute)}
+ return minute;
+}
+function finishTouchActivityDrag(event,cancelled=false){
+ const drag=activeTouchDrag;if(!drag||drag.pointerId!==event.pointerId)return;
+ activeTouchDrag=null;
+ if(!drag.moved)return;
+ const slot=activeDropSlot,minute=activeDropMinute;
+ endActivityDrag();
+ ignoreScheduleClickUntil=Date.now()+500;
+ if(!cancelled&&slot)moveEventToSlot(drag.id,Number(slot.dataset.day),Number(slot.dataset.hour),minute);
+}
+window.addEventListener("pointermove",event=>{
+ const drag=activeTouchDrag;if(!drag||drag.pointerId!==event.pointerId||!tableEditMode)return;
+ if(!drag.moved&&Math.hypot(event.clientX-drag.startX,event.clientY-drag.startY)<8)return;
+ drag.moved=true;event.preventDefault();document.body.classList.add("dragging-activity");
+ const target=document.elementFromPoint(event.clientX,event.clientY),slot=target?.closest(".slot");
+ if(slot&&$("schedule").contains(slot))updateDropTarget(slot,event.clientY);else clearDropTarget();
+},{passive:false});
+window.addEventListener("pointerup",event=>finishTouchActivityDrag(event));
+window.addEventListener("pointercancel",event=>finishTouchActivityDrag(event,true));
+function linkedActivitySegments(event){
+ const linked=[event],linkedIds=new Set([event.id]);
+ for(let i=0;i<linked.length;i++)events.forEach(candidate=>{
+  if(linkedIds.has(candidate.id))return;
+  const current=linked[i],sameGroup=current.groupId&&current.groupId===candidate.groupId;
+  const sameActivity=current.name.trim().toLowerCase()===candidate.name.trim().toLowerCase()&&current.category===candidate.category;
+  const follows=current.end==="24:00"&&candidate.start==="00:00"&&candidate.day===(current.day+1)%days.length;
+  const precedes=candidate.end==="24:00"&&current.start==="00:00"&&candidate.day===(current.day-1+days.length)%days.length;
+  if(sameGroup||sameActivity&&(follows||precedes)){linked.push(candidate);linkedIds.add(candidate.id)}
+ });
+ return linked;
+}
+function moveEventToSlot(id,day,hour,minute){
+ if(!tableEditMode)return;
+ const event=events.find(item=>item.id===id);if(!event)return;
+ const linkedEvents=linkedActivitySegments(event);
+ const groupId=event.groupId||event.id;
+ const linkedIds=new Set(linkedEvents.map(item=>item.id));
+ const duration=linkedEvents.reduce((total,item)=>total+Math.max(0,timeMin(item.end)-timeMin(item.start)),0);if(duration<=0)return;
+ const start=hour*60+minute,end=start+duration;
+ const moved={...event,groupId,day,start:timeString(start),end:timeString(Math.min(end,1440))};
+ const updates=[moved];
+ if(end>1440)updates.push({...event,id:`${Date.now()}-${Math.random().toString(36).slice(2)}`,groupId,day:(day+1)%days.length,start:"00:00",end:timeString(end-1440)});
+ const conflict=updates.some(part=>events.some(existing=>!linkedIds.has(existing.id)&&existing.day===part.day&&timeMin(part.start)<timeMin(existing.end)&&timeMin(part.end)>timeMin(existing.start)));
+ if(conflict){alert("That move overlaps another activity. Choose a different time or day.");return}
+ events=events.filter(item=>!linkedIds.has(item.id)).concat(updates);persist();
+}
 function render(){
  const root=$("schedule");root.innerHTML="";
+ const starts=events.map(e=>timeMin(e.start)).filter(Number.isFinite),ends=events.map(e=>timeMin(e.end)).filter(Number.isFinite);
+ const firstHour=Math.min(startHour,...starts.map(minutes=>Math.floor(minutes/60)));
+ const lastHour=Math.max(endHour,...ends.map(minutes=>Math.min(24,Math.floor(minutes/60)+1)));
  let head=document.createElement("div");head.className="cell dayhead";head.textContent="TIME";root.append(head);
  days.forEach(d=>{let x=document.createElement("div");x.className="cell dayhead";x.textContent=d.slice(0,3);root.append(x)});
- for(let t=startHour*60;t<endHour*60;t+=60){
+ for(let t=firstHour*60;t<lastHour*60;t+=60){
   const hour=Math.floor(t/60);
   let th=document.createElement("div");th.className="cell timehead hour-label";th.textContent=(hour%12||12)+(hour<12?" AM":" PM");root.append(th);
-  days.forEach((day,di)=>{let slot=document.createElement("div");slot.className="cell slot hour-row";slot.dataset.day=di;slot.onclick=()=>{if(tableEditMode)openModal(null,di,String(hour).padStart(2,"0")+":00")};
+  days.forEach((day,di)=>{let slot=document.createElement("div");slot.className="cell slot hour-row";slot.dataset.day=di;slot.dataset.hour=hour;slot.onclick=e=>{if(Date.now()<ignoreScheduleClickUntil){e.preventDefault();return}if(tableEditMode)openModal(null,di,String(hour).padStart(2,"0")+":00")};
+   slot.ondragover=e=>{if(!tableEditMode)return;e.preventDefault();updateDropTarget(slot,e.clientY)};
+   slot.ondrop=e=>{if(!tableEditMode)return;e.preventDefault();const minute=updateDropTarget(slot,e.clientY),id=e.dataTransfer.getData("text/plain");endActivityDrag();moveEventToSlot(id,di,hour,minute)};
    events.filter(e=>e.day===di&&timeMin(e.start)>=t&&timeMin(e.start)<t+60).forEach(ev=>{
     let card=document.createElement("div");card.className="event";card.style.setProperty("--event-color",ev.color||"#6475e8");
+   card.draggable=tableEditMode&&!window.matchMedia("(pointer: coarse)").matches;
+   if(tableEditMode)card.ondragstart=e=>{document.body.classList.add("dragging-activity");e.dataTransfer.effectAllowed="move";e.dataTransfer.setData("text/plain",ev.id)};
+   if(tableEditMode)card.onpointerdown=e=>{if(e.pointerType==="touch")activeTouchDrag={id:ev.id,pointerId:e.pointerId,startX:e.clientX,startY:e.clientY,moved:false}};
     card.style.top=((timeMin(ev.start)-t)/60*42+2)+"px";
     card.style.height=Math.max(14,(timeMin(ev.end)-timeMin(ev.start))/60*42-4)+"px";
     let heading=document.createElement("div");heading.className="event-heading";
@@ -207,7 +477,7 @@ function render(){
     let timeLabel=document.createElement("small");timeLabel.className="event-time";timeLabel.textContent=ev.start+" – "+ev.end;card.append(timeLabel);
     if(ev.main){let tag=document.createElement("small");tag.className="event-main";tag.textContent="★ Main activity";card.append(tag)}
     if(ev.notes){let note=document.createElement("div");note.className="event-note-popover";note.textContent=ev.notes;card.append(note)}
-    card.onclick=e=>{e.stopPropagation();if(tableEditMode){openModal(ev.id);return}if(ev.notes){card.classList.toggle("note-open")}else{card.classList.remove("note-open")}};slot.append(card);
+    card.onclick=e=>{e.stopPropagation();if(Date.now()<ignoreScheduleClickUntil)return;if(tableEditMode){openModal(ev.id);return}if(ev.notes){card.classList.toggle("note-open")}else{card.classList.remove("note-open")}};slot.append(card);
    });root.append(slot);
   });
  }
@@ -218,6 +488,12 @@ const categories={
  chemistry:{name:"Chemistry",symbol:"🧪",color:"#21a68a"},
  other:{name:"Other Activities",symbol:"🎯",color:"#ed9a42"}
 };
+function applyStreamPresentation(){
+ const biology=userProfile?.stream==="bio",subject=categories.maths;
+ subject.name=biology?"Biology":"Combined Maths";subject.symbol=biology?"🧬":"📐";
+ $("mathsCategoryOption").textContent=`${subject.symbol} ${subject.name}`;
+ $("mathsSubjectName").textContent=subject.name;
+}
 function dayStudyMinutes(dayIndex){
  return events.filter(e=>e.day===dayIndex&&["maths","physics","chemistry"].includes(e.category))
   .reduce((sum,e)=>sum+Math.max(0,timeMin(e.end)-timeMin(e.start)),0);
@@ -226,22 +502,47 @@ function dayWorkMinutes(dayIndex){
  return events.filter(e=>e.day===dayIndex)
   .reduce((sum,e)=>sum+Math.max(0,timeMin(e.end)-timeMin(e.start)),0);
 }
+function categoryActivities(category){
+ const matching=events.filter(e=>(categories[e.category]?e.category:"other")===category),seen=new Set(),activities=[];
+ matching.forEach(event=>{
+  if(seen.has(event.id))return;
+  const segments=linkedActivitySegments(event).filter(segment=>(categories[segment.category]?segment.category:"other")===category);
+  segments.forEach(segment=>seen.add(segment.id));
+  const first=segments.find(segment=>!segments.some(previous=>previous.end==="24:00"&&segment.start==="00:00"&&segment.day===(previous.day+1)%days.length))||segments[0];
+  const ordered=[first];
+  while(ordered.length<segments.length){
+   const current=ordered[ordered.length-1],next=segments.find(segment=>!ordered.includes(segment)&&current.end==="24:00"&&segment.start==="00:00"&&segment.day===(current.day+1)%days.length);
+   if(!next)break;
+   ordered.push(next);
+  }
+  const range=ordered.length===segments.length
+   ?ordered.length>1?`${days[ordered[0].day]} ${ordered[0].start} – ${days[ordered[ordered.length-1].day]} ${ordered[ordered.length-1].end}`:`${days[first.day]} · ${first.start} – ${first.end}`
+   :segments.map(segment=>`${days[segment.day]} ${segment.start} – ${segment.end}`).join(" · ");
+  const duration=segments.reduce((sum,segment)=>sum+Math.max(0,timeMin(segment.end)-timeMin(segment.start)),0);
+  activities.push({name:event.name,range,duration});
+ });
+ return activities;
+}
 function renderAnalysis(){
- const sums={maths:0,physics:0,chemistry:0,other:0};let total=0,byName={};
+ const sums={maths:0,physics:0,chemistry:0,other:0};let total=0;
  events.forEach(e=>{
   let d=Math.max(0,timeMin(e.end)-timeMin(e.start));if(!d)return;
   let cat=categories[e.category]?e.category:"other";sums[cat]+=d;total+=d;
-  let key=e.name.trim();if(!byName[key])byName[key]={minutes:0,category:cat,symbol:categories[cat].symbol};byName[key].minutes+=d;
  });
  const week=7*24*60,free=Math.max(0,week-total);
- $("totalHours").textContent=fmt(total);$("freeHours").textContent=fmt(free);$("activityCount").textContent=events.length;
- const rows=[{key:"maths",label:"Combined Maths"},{key:"physics",label:"Physics"},{key:"chemistry",label:"Chemistry"},{key:"other",label:"Other Activities"},{key:"free",label:"Unallocated Free Time",symbol:"⌛",minutes:free,color:"#9aa3b2"}];
+ $("totalHours").textContent=fmt(total);$("freeHours").textContent=fmt(free);$("activityCount").textContent=new Set(events.map(e=>JSON.stringify([categories[e.category]?e.category:"other",e.name.trim().toLowerCase()]))).size;
+ const rows=[{key:"maths",label:categories.maths.name},{key:"physics",label:"Physics"},{key:"chemistry",label:"Chemistry"},{key:"other",label:"Other Activities"},{key:"free",label:"Unallocated Free Time",symbol:"⌛",minutes:free,color:"#9aa3b2"}];
  $("timeBreakdown").innerHTML=rows.map(row=>{
   const minutes=row.key==="free"?row.minutes:sums[row.key],symbol=row.symbol||categories[row.key].symbol,color=row.color||categories[row.key].color,pct=minutes/week*100;
-  return `<div class="breakdown-row"><div class="breakdown-top"><div class="breakdown-name"><span class="category-icon">${symbol}</span><span>${row.label}</span></div><div class="breakdown-value">${fmt(minutes)} <em>— ${pct.toFixed(1).replace(/\.0$/,"")}%</em></div></div><div class="breakdown-track"><div class="breakdown-fill" style="width:${Math.min(100,pct)}%;background:${color}"></div></div></div>`;
+  const detailsId=`activities-${row.key}`,label=row.key==="free"?`<span>${row.label}</span>`:`<button type="button" class="breakdown-toggle" aria-expanded="false" aria-controls="${detailsId}"><span>${row.label}</span><span class="breakdown-chevron" aria-hidden="true">▾</span></button>`;
+  const activities=row.key==="free"?[]:categoryActivities(row.key);
+  const details=row.key==="free"?"":`<div class="breakdown-details hidden" id="${detailsId}">${activities.length?activities.map(activity=>`<div class="breakdown-activity"><span class="breakdown-activity-name">${esc(activity.name)}</span><span class="breakdown-activity-time">${activity.range}</span><strong class="breakdown-activity-duration">${fmt(activity.duration)}</strong></div>`).join(""):'<div class="breakdown-empty">No activities in this category yet.</div>'}</div>`;
+  return `<div class="breakdown-row"><div class="breakdown-top"><div class="breakdown-name"><span class="category-icon">${symbol}</span>${label}</div><div class="breakdown-value">${fmt(minutes)} <em>— ${pct.toFixed(1).replace(/\.0$/,"")}%</em></div></div><div class="breakdown-track"><div class="breakdown-fill" style="width:${Math.min(100,pct)}%;background:${color}"></div></div>${details}</div>`;
  }).join("");
- let all=Object.entries(byName).sort((a,b)=>b[1].minutes-a[1].minutes);
- $("totalsList").innerHTML=all.length?all.map(([n,v])=>`<div class="activity-row"><span>${v.symbol} ${esc(n)} <small class="muted">(${categories[v.category].name})</small></span><strong>${fmt(v.minutes)}</strong></div>`).join(""):"No activities yet.";
+ $("timeBreakdown").querySelectorAll(".breakdown-toggle").forEach(button=>button.onclick=()=>{
+  const expanded=button.getAttribute("aria-expanded")!=="true",details=$(button.getAttribute("aria-controls"));
+  button.setAttribute("aria-expanded",String(expanded));details.classList.toggle("hidden",!expanded);
+ });
  renderMonthlyAnalysis();
 }
 function selectedMonth(id){
@@ -266,16 +567,78 @@ function renderMonthlyAnalysis(){
   if(count<=16||o.d%2===1||o.d===count)svg+=`<text x="${x}" y="${h-12}" text-anchor="middle" fill="var(--muted)" font-size="10">${o.d}</text>`;
  });
  svg+=`</svg>`;$("monthlyWorkChart").innerHTML=svg;
- $("monthlyDayList").innerHTML=daily.map(o=>`<div class="day-stat"><strong>${String(o.d).padStart(2,"0")} ${month}</strong><div>Work: ${fmt(o.work)}</div><div>Unallocated: ${fmt(o.free)}</div></div>`).join("");
 }
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 let studyEntries={};try{studyEntries=JSON.parse(localStorage.getItem("myScheduleStudyEntries")||"{}")}catch(e){studyEntries={}}
+const studyTrackingStart="2026-12-28";
 function localISO(date){const y=date.getFullYear(),m=String(date.getMonth()+1).padStart(2,"0"),d=String(date.getDate()).padStart(2,"0");return `${y}-${m}-${d}`}
+function formatStudyDate(dateKey){const [year,month,day]=dateKey.split("-").map(Number);return new Date(year,month-1,day).toLocaleDateString(undefined,{year:"numeric",month:"2-digit",day:"2-digit"})}
+function setStudyDate(dateKey){$("studyDate").dataset.date=dateKey;$("studyDate").value=formatStudyDate(dateKey);$("studyEntered").value=studyEntries[dateKey]??""}
+let weeklyPlans={};try{weeklyPlans=JSON.parse(localStorage.getItem("myScheduleWeeklyPlans")||"{}")}catch(e){weeklyPlans={}}
+const weeklyPlanStart="2026-12-28",weeklyPlanCount=27;
+let editingWeeklyPlan=null,viewingWeeklyPlan=null;
+function weeklyPlanDate(index){const [year,month,day]=weeklyPlanStart.split("-").map(Number);return new Date(year,month-1,day+index*7)}
+function weeklyPlanDateKey(date){return localISO(date)}
+function weeklyPlanDateLabel(date){return date.toLocaleDateString(undefined,{day:"numeric",month:"short",year:"numeric"})}
+function saveWeeklyPlans(){localStorage.setItem("myScheduleWeeklyPlans",JSON.stringify(weeklyPlans))}
+function renderWeeklyPlan(){
+ const today=localISO(new Date());
+ $("weeklyPlanRows").innerHTML=Array.from({length:weeklyPlanCount},(_,index)=>{
+  const week=index+1,state=weeklyPlans[week]||{plan:"",completed:false},start=weeklyPlanDate(index),end=new Date(start.getFullYear(),start.getMonth(),start.getDate()+6),completed=Boolean(state.completed),missed=today>weeklyPlanDateKey(end)&&!completed,classes=["weekly-plan-row"];
+  if(completed)classes.push("completed");else if(missed)classes.push("missed");
+  const planCell=editingWeeklyPlan===week
+   ?`<div class="weekly-plan-editor"><textarea id="weeklyPlanEditor" maxlength="3000" aria-label="Plan for week ${week}" placeholder="Write your plan...">${esc(state.plan||"")}</textarea><div class="weekly-plan-editor-actions"><button type="button" class="primary weekly-plan-edit-button" data-plan-save="${week}">Save</button><button type="button" class="secondary weekly-plan-edit-button" data-plan-cancel="${week}">Cancel</button></div></div>`
+   :`<div class="weekly-plan-plan-cell"><button type="button" class="weekly-plan-preview ${state.plan?"":"weekly-plan-empty"}" data-plan-view="${week}" aria-label="View full plan for week ${week}">${state.plan?esc(state.plan):"Click to add a plan…"}</button><button type="button" class="secondary weekly-plan-edit-button" data-plan-edit="${week}" aria-label="Edit plan for week ${week}">✎ Edit</button></div>`;
+  return `<tr class="${classes.join(" ")}"><td><input class="weekly-plan-check" type="checkbox" data-plan-check="${week}" aria-label="Mark week ${week} ${completed?"incomplete":"complete"}" ${completed?"checked":""}></td><th scope="row"><span class="weekly-plan-week-prefix">Week </span>${String(week).padStart(2,"0")}</th><td>${weeklyPlanDateLabel(start)}</td><td>${planCell}</td></tr>`;
+ }).join("");
+ $("weeklyPlanRows").querySelectorAll("[data-plan-check]").forEach(input=>input.onchange=()=>{
+  const week=Number(input.dataset.planCheck),state=weeklyPlans[week]||{plan:"",completed:false};weeklyPlans[week]={...state,completed:input.checked};saveWeeklyPlans();renderWeeklyPlan();
+ });
+ $("weeklyPlanRows").querySelectorAll("[data-plan-edit]").forEach(button=>button.onclick=()=>{editingWeeklyPlan=Number(button.dataset.planEdit);renderWeeklyPlan();$("weeklyPlanEditor").focus()});
+ $("weeklyPlanRows").querySelectorAll("[data-plan-save]").forEach(button=>button.onclick=()=>{
+  const week=Number(button.dataset.planSave),state=weeklyPlans[week]||{plan:"",completed:false};weeklyPlans[week]={...state,plan:$("weeklyPlanEditor").value.trim()};saveWeeklyPlans();editingWeeklyPlan=null;renderWeeklyPlan();
+ });
+ $("weeklyPlanRows").querySelectorAll("[data-plan-cancel]").forEach(button=>button.onclick=()=>{editingWeeklyPlan=null;renderWeeklyPlan()});
+ $("weeklyPlanRows").querySelectorAll("[data-plan-view]").forEach(button=>button.onclick=()=>openWeeklyPlanDetails(Number(button.dataset.planView)));
+}
+function openWeeklyPlanDetails(week){
+ const state=weeklyPlans[week]||{plan:"",completed:false},start=weeklyPlanDate(week-1),end=new Date(start.getFullYear(),start.getMonth(),start.getDate()+6);
+ const periodFormat={month:"short",day:"numeric",year:"numeric"};
+ viewingWeeklyPlan=week;$("weeklyPlanModalWeek").textContent=`Week ${String(week).padStart(2,"0")}`;$("weeklyPlanModalDates").textContent=`${start.toLocaleDateString(undefined,periodFormat)} – ${end.toLocaleDateString(undefined,periodFormat)}`;$("weeklyPlanModalContent").textContent=state.plan||"No plan has been written for this week yet.";$("weeklyPlanBackdrop").classList.add("open");$("closeWeeklyPlanBtn").focus();
+}
+function closeWeeklyPlanDetails(){$("weeklyPlanBackdrop").classList.remove("open");viewingWeeklyPlan=null}
+function editWeeklyPlanFromDetails(){const week=viewingWeeklyPlan;if(!week)return;closeWeeklyPlanDetails();editingWeeklyPlan=week;showPage("weeklyPlan");renderWeeklyPlan();$("weeklyPlanEditor").focus()}
+function canLogStudyDate(dateKey,todayKey=localISO(new Date())){return dateKey>=studyTrackingStart&&dateKey<=todayKey}
+function updateStudyEntryAvailability(){
+ const active=canLogStudyDate($("studyDate").dataset.date),today=localISO(new Date());
+ $("studyEntered").disabled=!active;$("saveStudy").disabled=!active;
+ $("studyStartHint").classList.toggle("active",today>=studyTrackingStart);
+ $("studyStartHint").textContent=today<studyTrackingStart?"Study-hour tracking begins December 28, 2026.":"Tracking is active. Select a logged or missing past date from the calendar.";
+}
+let studyCalendarView=new Date(new Date().getFullYear(),new Date().getMonth(),1);
+function renderStudyCalendar(){
+ const year=studyCalendarView.getFullYear(),month=studyCalendarView.getMonth(),todayKey=localISO(new Date()),selected=$("studyDate").dataset.date,offset=(new Date(year,month,1).getDay()+6)%7,count=new Date(year,month+1,0).getDate();
+ $("studyCalendarTitle").textContent=new Date(year,month,1).toLocaleDateString(undefined,{month:"long",year:"numeric"});
+ const cells=Array(offset).fill('<span aria-hidden="true"></span>');
+ for(let day=1;day<=count;day++){
+  const key=localISO(new Date(year,month,day)),isToday=key===todayKey,isBeforeStart=key<studyTrackingStart,isPast=key<todayKey,isFuture=key>todayKey,hasEntry=Object.prototype.hasOwnProperty.call(studyEntries,key),classes=["study-calendar-day"];
+  if(isToday)classes.push("today");if(isPast)classes.push("past");if(isFuture)classes.push("future");if(isBeforeStart)classes.push("before-start");if(key===studyTrackingStart)classes.push("tracking-start");if(isPast&&!isBeforeStart&&!hasEntry)classes.push("missing");if(hasEntry)classes.push("has-entry");if(key===selected)classes.push("selected");
+  const status=isBeforeStart?"before tracking start, unavailable":isFuture?"future date, unavailable":isToday?"today":hasEntry?"study hours saved":"missing study hours";
+  cells.push(`<button type="button" class="${classes.join(" ")}" data-date="${key}" aria-label="${formatStudyDate(key)}, ${status}" ${isFuture||isBeforeStart?"disabled":""}>${day}</button>`);
+ }
+ $("studyCalendarDays").innerHTML=cells.join("");
+ $("studyCalendarDays").querySelectorAll("button[data-date]").forEach(button=>button.onclick=()=>selectStudyDate(button.dataset.date));
+}
+function setStudyCalendarOpen(open){$("studyDatePicker").classList.toggle("hidden",!open);$("studyCalendarBtn").setAttribute("aria-expanded",String(open))}
+function selectStudyDate(dateKey){
+ if(!canLogStudyDate(dateKey))return;
+ setStudyDate(dateKey);updateStudyEntryAvailability();$("studyMonth").value=dateKey.slice(0,7);renderStudyPage();renderStudyCalendar();setStudyCalendarOpen(false);
+}
 function saveStudyEntry(){
- const date=$("studyDate").value,value=Number($("studyEntered").value);
- if(!date||!Number.isFinite(value)||value<0||value>24){alert("Enter a date and a study time between 0 and 24 hours.");return}
+ const date=$("studyDate").dataset.date,rawValue=$("studyEntered").value,value=Number(rawValue);
+ if(!date||!canLogStudyDate(date)||rawValue.trim()===""||!Number.isFinite(value)||value<0||value>24){alert("Study-hour tracking begins December 28, 2026. Enter study time for an active date between 0 and 24 hours.");return}
  studyEntries[date]=value;localStorage.setItem("myScheduleStudyEntries",JSON.stringify(studyEntries));
- $("studyMonth").value=date.slice(0,7);renderStudyPage();
+ $("studyMonth").value=date.slice(0,7);setStudyDate(localISO(new Date()));updateStudyEntryAvailability();setStudyCalendarOpen(false);renderStudyCalendar();renderStudyPage();
 }
 function renderStudyPage(){
  const month=selectedMonth("studyMonth"),count=monthDays(month),[yy,mm]=month.split("-").map(Number),points=[];
@@ -292,25 +655,32 @@ function renderStudyPage(){
  points.forEach(p=>{svg+=`<circle cx="${xAt(p.d)}" cy="${yAt(p.entered)}" r="3" fill="#6574e8"><title>${p.key}: entered ${p.entered}h</title></circle><circle cx="${xAt(p.d)}" cy="${yAt(p.planned)}" r="3" fill="#21a68a"><title>${p.key}: timetable study tasks ${p.planned.toFixed(1)}h</title></circle>`;
   if(count<=16||p.d%2===1||p.d===count)svg+=`<text x="${xAt(p.d)}" y="${h-12}" text-anchor="middle" fill="var(--muted)" font-size="10">${p.d}</text>`});
  svg+=`</svg>`;$("studyLineChart").innerHTML=svg;
- const enteredTotal=points.reduce((s,p)=>s+p.entered,0),plannedTotal=points.reduce((s,p)=>s+p.planned,0);
- $("studySummary").innerHTML=`<div class="metric"><div class="muted">Entered study hours</div><div class="num">${fmt(Math.round(enteredTotal*60))}</div></div><div class="metric"><div class="muted">Study time in timetable</div><div class="num">${fmt(Math.round(plannedTotal*60))}</div></div>`;
- const selected=$("studyDate").value;if(selected&&selected.startsWith(month))$("studyEntered").value=studyEntries[selected]??"";
+ const loggedPoints=points.filter(point=>point.key>=studyTrackingStart&&Object.prototype.hasOwnProperty.call(studyEntries,point.key));
+ const enteredTotal=loggedPoints.reduce((sum,point)=>sum+point.entered,0),plannedTotal=loggedPoints.reduce((sum,point)=>sum+point.planned,0),differenceMinutes=Math.round((plannedTotal-enteredTotal)*60),extra=differenceMinutes<0;
+ $("studySummary").innerHTML=`<div class="metric"><div class="muted">Study Hours</div><div class="num">${fmt(Math.round(enteredTotal*60))}</div></div><div class="metric"><div class="muted">Planned time</div><div class="num">${fmt(Math.round(plannedTotal*60))}</div></div><div class="metric ${extra?"extra":"wasted"}"><div class="muted">${extra?"🏆 Extra time":"Wasted time"}</div><div class="num">${fmt(Math.abs(differenceMinutes))}</div></div>`;
+ const selected=$("studyDate").dataset.date;if(selected&&selected.startsWith(month))$("studyEntered").value=studyEntries[selected]??"";
 }
 days.forEach((d,i)=>{let o=document.createElement("option");o.value=i;o.textContent=d;$("eventDay").append(o)});
 function openModal(id=null,day=0,time="08:00"){
  editingId=id;let e=events.find(x=>x.id===id);$("modalTitle").textContent=e?"Edit activity":"Add activity";
  $("eventName").value=e?.name||"";$("eventCategory").value=e?.category||"other";$("eventDay").value=e?.day??day;$("startTime").value=e?.start||time;
- let [h,m]=time.split(":").map(Number);$("endTime").value=e?.end||`${String(Math.min(23,h+1)).padStart(2,"0")}:${String(m).padStart(2,"0")}`;
+ let [h,m]=$("startTime").value.split(":").map(Number);$("endTime").value=e?.end&&e.end!=="24:00"?e.end:(h===23?"23:59":`${String(h+1).padStart(2,"0")}:${String(m).padStart(2,"0")}`);
+ $("endAtMidnight").checked=e?.end==="24:00"||(!e&&h===23);syncEndTimeControl();
  $("eventColor").value=e?.color||"#6475e8";$("eventNotes").value=e?.notes||"";
  $("deleteBtn").style.display=e?"inline-block":"none";$("backdrop").classList.add("open");$("eventName").focus();
 }
 function closeModal(){$("backdrop").classList.remove("open");editingId=null}
-$("eventForm").onsubmit=e=>{e.preventDefault();if(!tableEditMode)return;let start=$("startTime").value,end=$("endTime").value;if(timeMin(end)<=timeMin(start)){alert("End time must be later than start time.");return}
+function syncEndTimeControl(){const midnight=$("endAtMidnight").checked;$("endTime").disabled=midnight;$("endTime").classList.toggle("hidden",midnight);$("endOfDayDisplay").classList.toggle("hidden",!midnight)}
+$("endAtMidnight").onchange=syncEndTimeControl;
+$("eventForm").onsubmit=e=>{e.preventDefault();if(!tableEditMode)return;let start=$("startTime").value,end=$("endAtMidnight").checked?"24:00":$("endTime").value;if(timeMin(end)<=timeMin(start)){alert("End time must be later than start time.");return}
  const day=+$("eventDay").value;
- const conflict=events.find(x=>x.id!==editingId&&x.day===day&&timeMin(start)<timeMin(x.end)&&timeMin(end)>timeMin(x.start));
+ const edited=events.find(x=>x.id===editingId),editedSegments=edited?linkedActivitySegments(edited):[],groupIds=new Set(editedSegments.map(x=>x.id));
+ const conflict=events.find(x=>!groupIds.has(x.id)&&x.day===day&&timeMin(start)<timeMin(x.end)&&timeMin(end)>timeMin(x.start));
  if(conflict){alert(`This time overlaps with “${conflict.name}” (${conflict.start} – ${conflict.end}) on ${days[day]}. Please choose a different time.`);return}
- let item={id:editingId||String(Date.now()),name:$("eventName").value.trim(),category:$("eventCategory").value,day,start,end,color:$("eventColor").value,main:false,notes:$("eventNotes").value.trim()};
- if(editingId)events=events.map(x=>x.id===editingId?item:x);else events.push(item);persist();closeModal()};
+ const groupId=editedSegments.length>1?edited.groupId||edited.id:null;
+ let item={id:editingId||String(Date.now()),name:$("eventName").value.trim(),category:$("eventCategory").value,day,start,end,color:$("eventColor").value,main:false,notes:$("eventNotes").value.trim(),...(groupId?{groupId}:{})};
+ if(groupId)events=events.map(x=>groupIds.has(x.id)?{...x,name:item.name,category:item.category,color:item.color,main:item.main,notes:item.notes,groupId,...(x.id===editingId?{day,start,end}:{})}:x);
+ else if(editingId)events=events.map(x=>x.id===editingId?item:x);else events.push(item);persist();closeModal()};
 function setTableEditMode(enabled){
  tableEditMode=enabled;
  $("editTableBtn").classList.toggle("editing",enabled);
@@ -319,8 +689,22 @@ function setTableEditMode(enabled){
  $("addBtn").disabled=!enabled;$("addBtn").classList.toggle("hidden",!enabled);
  $("clearBtn").disabled=!enabled;$("clearBtn").style.opacity=enabled?"1":".5";$("clearBtn").classList.toggle("hidden",!enabled);
  $("schedule").classList.toggle("table-edit-mode",enabled);
+ render();
 }
 $("editTableBtn").onclick=()=>setTableEditMode(!tableEditMode);
+function placeScheduleTools(){
+ const mobile=window.matchMedia("(max-width:760px)").matches,tools=$("scheduleTools"),actions=$("scheduleActions");
+ if(mobile){
+  const order=Array.from(actions.children).map(element=>element.id).join(",");
+  if(order!=="addBtn,clearBtn,editTableBtn")actions.append($("addBtn"),$("clearBtn"),$("editTableBtn"));
+ }else{
+  if($("addBtn").parentElement!==tools)tools.append($("addBtn"));
+  if($("clearBtn").parentElement!==tools)tools.append($("clearBtn"));
+  if($("editTableBtn").parentElement!==actions)actions.append($("editTableBtn"));
+ }
+}
+window.addEventListener("resize",placeScheduleTools);
+placeScheduleTools();
 $("addBtn").onclick=()=>{if(tableEditMode)openModal()};
 $("cancelBtn").onclick=closeModal;
 $("deleteBtn").onclick=()=>{if(tableEditMode&&editingId&&confirm("Delete this activity?")){events=events.filter(x=>x.id!==editingId);persist();closeModal()}};
@@ -330,25 +714,128 @@ $("clearBtn").onclick=()=>{if(tableEditMode)openClearConfirmation()};
 $("cancelClearBtn").onclick=closeClearConfirmation;
 $("confirmClearBtn").onclick=()=>{if(tableEditMode){events=[];persist()}closeClearConfirmation()};
 $("printBtn").onclick=()=>window.print();
+document.addEventListener("dragend",endActivityDrag);
+window.addEventListener("beforeprint",()=>{
+ const hours=$("schedule").querySelectorAll(".timehead.hour-label").length,height=34+hours*42,availableHeight=191*96/25.4,scale=Math.min(1,availableHeight/height);
+ $("schedule").style.setProperty("--print-scale",scale);
+ $("schedule").parentElement.style.setProperty("--print-grid-height",`${height*scale}px`);
+});
+window.addEventListener("afterprint",()=>{
+ $("schedule").style.removeProperty("--print-scale");
+ $("schedule").parentElement.style.removeProperty("--print-grid-height");
+});
 $("backdrop").onclick=e=>{if(e.target===$("backdrop"))closeModal()};
 $("clearConfirmBackdrop").onclick=e=>{if(e.target===$("clearConfirmBackdrop"))closeClearConfirmation()};
-document.addEventListener("keydown",e=>{if(e.key==="Escape"&&$("clearConfirmBackdrop").classList.contains("open"))closeClearConfirmation()});
-$("scheduleTab").onclick=()=>showPage("schedule");$("analysisTab").onclick=()=>showPage("analysis");$("studyTab").onclick=()=>showPage("study");
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&$("clearConfirmBackdrop").classList.contains("open"))closeClearConfirmation();if(e.key==="Escape"&&$("weeklyPlanBackdrop").classList.contains("open"))closeWeeklyPlanDetails()});
+$("weeklyPlanBackdrop").onclick=e=>{if(e.target===$("weeklyPlanBackdrop"))closeWeeklyPlanDetails()};
+$("closeWeeklyPlanBtn").onclick=closeWeeklyPlanDetails;
+$("editWeeklyPlanFromModalBtn").onclick=editWeeklyPlanFromDetails;
+$("scheduleTab").onclick=()=>showPage("schedule");$("weeklyPlanTab").onclick=()=>showPage("weeklyPlan");$("analysisTab").onclick=()=>showPage("analysis");$("studyTab").onclick=()=>showPage("study");
+$("mobilePageMenu").onchange=()=>showPage($("mobilePageMenu").value);
 function showPage(which){
- const schedule=which==="schedule",analysis=which==="analysis",study=which==="study";
+ const schedule=which==="schedule",weeklyPlan=which==="weeklyPlan",analysis=which==="analysis",study=which==="study";
  if(!schedule&&tableEditMode)setTableEditMode(false);
- $("schedulePage").classList.toggle("hidden",!schedule);$("analysisPage").classList.toggle("hidden",!analysis);$("studyPage").classList.toggle("hidden",!study);
+ $("schedulePage").classList.toggle("hidden",!schedule);$("weeklyPlanPage").classList.toggle("hidden",!weeklyPlan);$("analysisPage").classList.toggle("hidden",!analysis);$("studyPage").classList.toggle("hidden",!study);
  $("scheduleActions").classList.toggle("hidden",!schedule);
- $("scheduleTab").classList.toggle("active",schedule);$("analysisTab").classList.toggle("active",analysis);$("studyTab").classList.toggle("active",study);
- $("pageTitle").textContent=schedule?"Weekly schedule":analysis?"Schedule analysis":"Study Hours";
- $("pageSub").textContent=schedule?"Plan your week, one activity at a time.":analysis?"Review scheduled work and unallocated time by month.":"Compare your entered study hours with study tasks in your timetable.";
- if(analysis)renderAnalysis();if(study)renderStudyPage();
+ $("scheduleTab").classList.toggle("active",schedule);$("weeklyPlanTab").classList.toggle("active",weeklyPlan);$("analysisTab").classList.toggle("active",analysis);$("studyTab").classList.toggle("active",study);
+ $("pageTitle").textContent=schedule?"Weekly schedule":weeklyPlan?"Weekly Plan":analysis?"Schedule analysis":"Study Hours";
+ $("pageSub").textContent=schedule?"Plan your week, one activity at a time.":weeklyPlan?"Set a weekly plan and track each week’s progress.":analysis?"Review scheduled work and unallocated time by month.":"Compare your entered study hours with study tasks in your timetable.";
+ $("profileGreeting").classList.toggle("hidden",!schedule||!userProfile);
+ $("mobilePageMenu").value=which;
+ $("mobilePageMenu").style.setProperty("--tab-neon",({schedule:"#55a9ff",weeklyPlan:"#f3a84b",study:"#39d6ad",analysis:"#a879ff"})[which]||"#55a9ff");
+ if(weeklyPlan)renderWeeklyPlan();if(analysis)renderAnalysis();if(study)renderStudyPage();
 }
-let dark=localStorage.getItem("myScheduleTheme")==="dark";function setTheme(){document.body.classList.toggle("dark",dark);$("themeBtn").textContent=dark?"☀️ Light mode":"🌙 Dark mode";localStorage.setItem("myScheduleTheme",dark?"dark":"light")}
+function loadUserProfile(){
+ const stored=localStorage.getItem(profileStorageKey);if(!stored)return null;
+ try{
+  const profile=JSON.parse(stored);
+  if(typeof profile.name!=="string"||!profile.name.trim()||!["bio","maths"].includes(profile.stream)||!["boy","girl","photo"].includes(profile.avatar))return null;
+  if(profile.avatar==="photo"&&(typeof profile.photoDataUrl!=="string"||!profile.photoDataUrl.startsWith("data:image/jpeg;base64,")))return null;
+  return profile;
+ }catch(error){console.error("Could not read the saved My Schedule profile.",error);return null}
+}
+function renderAvatar(profile,art){
+ art.replaceChildren();
+ if(profile.avatar==="photo"){
+  const image=document.createElement("img");image.src=profile.photoDataUrl;image.alt=`${profile.name}'s profile photo`;art.append(image);
+ }else{
+  const template=$(profile.avatar==="girl"?"girlAvatarSvg":"boyAvatarSvg"),svg=template.cloneNode(true);svg.removeAttribute("id");art.append(svg);
+ }
+}
+function renderWelcome(profile){
+ const avatar=$("welcomeAvatar");
+ if(profile){avatar.classList.remove("hidden");renderAvatar(profile,avatar);$("welcomeTitle").textContent=`Welcome back, ${profile.name}`}
+ else{avatar.classList.add("hidden");avatar.replaceChildren();$("welcomeTitle").textContent="Welcome to My Schedule"}
+}
+let welcomeTimer=null;
+function startWelcome(profile){
+ renderWelcome(profile);document.body.classList.add("welcome-loading");
+ if(welcomeTimer!==null)window.clearTimeout(welcomeTimer);
+ welcomeTimer=window.setTimeout(()=>{document.body.classList.remove("welcome-loading");welcomeTimer=null},1150);
+}
+function renderProfile(){
+ const greeting=$("profileGreeting");if(!userProfile){greeting.classList.add("hidden");$("profileAvatarArt").replaceChildren();$("profileGreetingMessage").textContent="";$("profileGreetingName").textContent="";return}
+ const hour=new Date().getHours(),salutation=hour<12?"Good morning":hour<17?"Good afternoon":"Good evening";
+ $("profileGreetingMessage").textContent=salutation+",";$("profileGreetingName").textContent=userProfile.name;
+ $("profileAvatarButton").setAttribute("aria-label",`Change profile photo for ${userProfile.name}`);
+ $("profileAvatarButton").title="Change profile photo";
+ renderAvatar(userProfile,$("profileAvatarArt"));
+}
+function saveUserProfile(profile){
+ try{localStorage.setItem(profileStorageKey,JSON.stringify(profile))}
+ catch(error){console.error("Could not save the My Schedule profile.",error);alert("Your profile could not be saved in this browser. Check available storage and try again.");return false}
+ userProfile=profile;applyStreamPresentation();renderProfile();return true;
+}
+function handleProfilePhotoSelection(){
+ const input=$("profilePhotoInput"),file=input.files&&input.files[0];if(!file)return;
+ if(!file.type.startsWith("image/")){alert("Choose an image file for your profile photo.");input.value="";return}
+ if(file.size>15*1024*1024){alert("Choose an image smaller than 15 MB.");input.value="";return}
+ const reader=new FileReader();
+ reader.onerror=()=>{alert("The selected photo could not be read. Please choose another image.");input.value=""};
+ reader.onload=()=>{
+  const image=new Image();
+  image.onerror=()=>{alert("The selected photo could not be opened. Please choose another image.");input.value=""};
+  image.onload=()=>{
+   const scale=Math.min(1,512/Math.max(image.naturalWidth,image.naturalHeight)),canvas=document.createElement("canvas");
+   canvas.width=Math.max(1,Math.round(image.naturalWidth*scale));canvas.height=Math.max(1,Math.round(image.naturalHeight*scale));
+   const context=canvas.getContext("2d");if(!context){alert("This browser could not process the selected photo.");input.value="";return}
+   context.drawImage(image,0,0,canvas.width,canvas.height);
+   try{
+    const photoDataUrl=canvas.toDataURL("image/jpeg",.82);
+    if(saveUserProfile({...userProfile,avatar:"photo",photoDataUrl}))input.value="";
+   }catch(error){console.error("Could not process the selected profile photo.",error);alert("The selected photo could not be processed. Please choose another image.");input.value=""}
+  };
+  image.src=String(reader.result);
+ };
+ reader.readAsDataURL(file);
+}
+document.querySelectorAll('input[name="profileAvatar"]').forEach(input=>input.addEventListener("change",()=>{
+ document.querySelectorAll(".avatar-choice").forEach(choice=>choice.classList.toggle("selected",choice.contains(input)&&input.checked));
+}));
+$("loginForm").addEventListener("submit",event=>{
+ event.preventDefault();const name=$("profileNameInput").value.trim(),stream=$("profileStreamInput").value,avatar=document.querySelector('input[name="profileAvatar"]:checked');
+ if(!name){$("loginError").textContent="Enter your name to continue.";return}
+ if(!stream){$("loginError").textContent="Choose Bio or Maths to continue.";return}
+ if(!avatar){$("loginError").textContent="Choose a profile avatar to continue.";return}
+ if(!saveUserProfile({name,stream,avatar:avatar.value}))return;
+ document.body.classList.remove("needs-login");$("loginScreen").classList.add("hidden");$("loginError").textContent="";showPage("schedule");startWelcome(userProfile);
+});
+$("profileAvatarButton").onclick=()=>$("profilePhotoInput").click();
+$("profilePhotoInput").onchange=handleProfilePhotoSelection;
+userProfile=loadUserProfile();
+applyStreamPresentation();
+document.body.classList.toggle("needs-login",!userProfile);
+$("loginScreen").classList.toggle("hidden",Boolean(userProfile));
+renderProfile();
+let dark=localStorage.getItem("myScheduleTheme")==="dark";function setTheme(){document.body.classList.toggle("dark",dark);const icon=dark?'<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/>' : '<path d="M20.2 15.6A8.5 8.5 0 0 1 8.4 3.8 8.5 8.5 0 1 0 20.2 15.6Z"/><path d="M16 3v4m-2-2h4"/>';const action=dark?"Switch to light mode":"Switch to dark mode";$("themeBtn").innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true">${icon}</svg>`;$("themeBtn").setAttribute("aria-label",action);$("themeBtn").title=action;localStorage.setItem("myScheduleTheme",dark?"dark":"light")}
 $("themeBtn").onclick=()=>{dark=!dark;setTheme()};
-const today=new Date();$("studyDate").value=localISO(today);$("analysisMonth").value=localISO(today).slice(0,7);$("studyMonth").value=localISO(today).slice(0,7);
+const today=new Date(),todayKey=localISO(today);setStudyDate(todayKey);updateStudyEntryAvailability();$("analysisMonth").value=todayKey.slice(0,7);$("studyMonth").value=todayKey.slice(0,7);renderStudyCalendar();
 $("saveStudy").onclick=saveStudyEntry;
-$("studyDate").addEventListener("change",()=>{$("studyEntered").value=studyEntries[$("studyDate").value]??"";$("studyMonth").value=$("studyDate").value.slice(0,7);renderStudyPage()});
+$("studyCalendarBtn").onclick=()=>{const open=$("studyDatePicker").classList.contains("hidden");if(open){const now=new Date();studyCalendarView=new Date(now.getFullYear(),now.getMonth(),1);renderStudyCalendar()}setStudyCalendarOpen(open)};
+$("studyCalendarPrev").onclick=()=>{studyCalendarView=new Date(studyCalendarView.getFullYear(),studyCalendarView.getMonth()-1,1);renderStudyCalendar()};
+$("studyCalendarNext").onclick=()=>{studyCalendarView=new Date(studyCalendarView.getFullYear(),studyCalendarView.getMonth()+1,1);renderStudyCalendar()};
+document.addEventListener("click",e=>{if(!$("studyDateWrap").contains(e.target))setStudyCalendarOpen(false)});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("studyDatePicker").classList.contains("hidden")){setStudyCalendarOpen(false);$("studyCalendarBtn").focus()}});
 $("studyMonth").addEventListener("change",renderStudyPage);$("analysisMonth").addEventListener("change",renderMonthlyAnalysis);
-setTheme();setTableEditMode(false);render();renderAnalysis();renderStudyPage();
+setTheme();setTableEditMode(false);render();renderAnalysis();renderStudyPage();renderWeeklyPlan();showPage("schedule");startWelcome(userProfile);
 </script></body></html>
