@@ -191,7 +191,9 @@ body:not(.dark) .event-time{color:#4c5870}
 .breakdown-activity{display:grid;grid-template-columns:minmax(0,42%) minmax(0,1fr) 72px;gap:10px;align-items:center;padding:7px 9px;border-radius:8px;background:var(--panel);font-size:12px}
 .breakdown-activity-name{font-weight:650;overflow-wrap:anywhere}
 .breakdown-activity-time{color:var(--muted);font-variant-numeric:tabular-nums;text-align:left}
-.breakdown-activity-duration{white-space:nowrap;font-weight:700}
+.breakdown-activity-duration{display:grid;grid-template-columns:34px 34px;gap:4px;white-space:nowrap;font-weight:700}
+.breakdown-duration-hours{text-align:right}
+.breakdown-duration-minutes{text-align:left}
 .breakdown-empty{font-size:12px;color:var(--muted)}
 .category-icon{width:25px;height:25px;display:inline-flex;align-items:center;justify-content:center;border-radius:7px;background:var(--line);font-size:15px}
 .month-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}
@@ -502,6 +504,7 @@ function parseClockTime(value,allowEndOfDay=false){
  return hour*60+minute;
 }
 function fmt(n){let h=Math.floor(n/60),m=n%60;return h?`${h}h${m?` ${m}m`:""}`:`${m}m`}
+function breakdownDurationMarkup(n){const h=Math.floor(n/60),m=n%60;return `<strong class="breakdown-activity-duration" aria-label="${fmt(n)}"><span class="breakdown-duration-hours" aria-hidden="true">${h?`${h}h`:""}</span><span class="breakdown-duration-minutes" aria-hidden="true">${m?`${m}m`:""}</span></strong>`}
 function persist(){localStorage.setItem("myScheduleEvents",JSON.stringify(events));render();renderAnalysis()}
 function clearDropTarget(){if(activeDropSlot){activeDropSlot.classList.remove("drop-target");delete activeDropSlot.dataset.dropMinute}activeDropSlot=null;activeDropMinute=null}
 function endActivityDrag(){clearDropTarget();document.body.classList.remove("dragging-activity")}
@@ -716,7 +719,7 @@ function renderAnalysis(){
   const minutes=row.key==="free"?row.minutes:sums[row.key],symbol=row.symbol||categories[row.key].symbol,color=row.color||categories[row.key].color,pct=minutes/week*100;
   const detailsId=`activities-${row.key}`,label=row.key==="free"?`<span>${row.label}</span>`:`<button type="button" class="breakdown-toggle" aria-expanded="false" aria-controls="${detailsId}"><span>${row.label}</span><span class="breakdown-chevron" aria-hidden="true">▾</span></button>`;
   const activities=row.key==="free"?[]:categoryActivities(row.key);
-  const details=row.key==="free"?"":`<div class="breakdown-details hidden" id="${detailsId}">${activities.length?activities.map(activity=>`<div class="breakdown-activity"><span class="breakdown-activity-name">${esc(activity.name)}</span><span class="breakdown-activity-time">${activity.range}</span><strong class="breakdown-activity-duration">${fmt(activity.duration)}</strong></div>`).join(""):'<div class="breakdown-empty">No activities in this category yet.</div>'}</div>`;
+  const details=row.key==="free"?"":`<div class="breakdown-details hidden" id="${detailsId}">${activities.length?activities.map(activity=>`<div class="breakdown-activity"><span class="breakdown-activity-name">${esc(activity.name)}</span><span class="breakdown-activity-time">${activity.range}</span>${breakdownDurationMarkup(activity.duration)}</div>`).join(""):'<div class="breakdown-empty">No activities in this category yet.</div>'}</div>`;
   return `<div class="breakdown-row"><div class="breakdown-top"><div class="breakdown-name"><span class="category-icon">${symbol}</span>${label}</div><div class="breakdown-value">${fmt(minutes)} <em>— ${pct.toFixed(1).replace(/\.0$/,"")}%</em></div></div><div class="breakdown-track"><div class="breakdown-fill" style="width:${Math.min(100,pct)}%;background:${color}"></div></div>${details}</div>`;
  }).join("");
  $("timeBreakdown").querySelectorAll(".breakdown-toggle").forEach(button=>button.onclick=()=>{
