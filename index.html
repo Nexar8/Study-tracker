@@ -246,11 +246,6 @@ body:not(.dark) .event-time{color:#4c5870}
 input,select,textarea{width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--soft);color:var(--ink);font:inherit}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.checkline{display:flex;align-items:center;gap:9px;margin:13px 0}.checkline input{width:auto}
 .end-time-hint{display:block;margin-top:5px;color:var(--muted);font-size:11px;line-height:1.35}
-.end-time-control{position:relative}
-.end-time-control #endTime{padding-right:44px}
-.end-time-picker-native{position:absolute;z-index:2;top:1px;right:1px;width:40px;height:calc(100% - 2px);margin:0;padding:0;border:0;border-radius:0;background:transparent;color:transparent;cursor:pointer}
-.end-time-picker-native::-webkit-datetime-edit{display:none}
-.end-time-picker-native::-webkit-calendar-picker-indicator{width:18px;height:18px;margin:0;padding:0;cursor:pointer}
 body.dark input[type="time"]::-webkit-calendar-picker-indicator{filter:invert(1)}
 .modal-actions{display:flex;justify-content:space-between;gap:8px;margin-top:17px}.right{display:flex;gap:8px}
 .login-screen{position:relative;display:none;min-height:100vh;place-items:center;padding:24px;background:radial-gradient(ellipse at top,color-mix(in srgb,#8b5cf6 12%,var(--bg)),var(--bg) 62%)}
@@ -458,7 +453,7 @@ body.dark #editTableBtn.editing{background:#123b32;color:#8df2c8;border-color:#3
  <div class="field"><label for="eventName">Activity name</label><input id="eventName" maxlength="60" placeholder="e.g. Physics class" required></div>
  <div class="field"><label for="eventCategory">Subject / activity type</label><select id="eventCategory"><option id="mathsCategoryOption" value="maths">📐 Combined Maths</option><option value="physics">⚛️ Physics</option><option value="chemistry">🧪 Chemistry</option><option value="other">🎯 Other Activities</option></select></div>
  <div class="field" id="eventDayField"><label for="eventDay">Day</label><select id="eventDay"></select></div>
- <div class="grid2"><div class="field"><label for="startTime">Start time</label><input id="startTime" type="time" value="08:00" required></div><div class="field"><label for="endTime">End time</label><div class="end-time-control"><input id="endTime" type="text" inputmode="numeric" maxlength="5" placeholder="e.g. 09:00" required><input id="endTimePicker" class="end-time-picker-native" type="time" aria-label="Choose end time"></div><small class="end-time-hint">Use 00:00 or 24:00 for midnight. An earlier end time continues into the next day.</small></div></div>
+ <div class="grid2"><div class="field"><label for="startTime">Start time</label><input id="startTime" type="time" value="08:00" required></div><div class="field"><label for="endTime">End time</label><input id="endTime" type="time" required><small class="end-time-hint">Use 00:00 for midnight. An earlier end time continues into the next day.</small></div></div>
  <div class="field" id="eventColorField"><label for="eventColor">Activity color</label><select id="eventColor"><option value="#6475e8">Blue</option><option value="#21a68a">Green</option><option value="#ed9a42">Orange</option><option value="#c16bd4">Purple</option><option value="#e36b80">Pink</option><option value="#4b9fc7">Teal</option><option value="#28d8e8">Cyan</option></select></div>
  
  <div class="field" id="eventNotesField"><label for="eventNotes">Notes (optional)</label><textarea id="eventNotes" rows="2" placeholder="Add a note..."></textarea></div>
@@ -844,12 +839,11 @@ function renderStudyPage(){
  const selected=$("studyDate").dataset.date;if(selected&&selected.startsWith(month))$("studyEntered").value=studyEntries[selected]??"";
 }
 days.forEach((d,i)=>{let o=document.createElement("option");o.value=i;o.textContent=d;$("eventDay").append(o)});
-function syncEndTimePicker(){const value=$("endTime").value.trim();$("endTimePicker").value=/^(?:[01]\d|2[0-3]):[0-5]\d$/.test(value)?value:""}
 function openModal(id=null,day=0,time="08:00"){
  editingId=id;let e=events.find(x=>x.id===id),quickTask=Boolean(e?.quickTask);$("eventForm").classList.toggle("quick-task-editing",quickTask);$("eventSaveBtn").textContent=quickTask?"Save task":"Save activity";$("modalTitle").textContent=e?"Edit activity":"Add activity";
  const segments=e?orderedLinkedActivitySegments(e):[],first=segments[0]||e,last=segments[segments.length-1]||e;
  $("eventName").value=e?.name||"";$("eventCategory").value=e?.category||"other";$("eventDay").value=first?.day??day;$("startTime").value=first?.start||time;
- const [h,m]=$("startTime").value.split(":").map(Number);$("endTime").value=last?.end||(h===23?"24:00":`${String(h+1).padStart(2,"0")}:${String(m).padStart(2,"0")}`);syncEndTimePicker();
+ const [h,m]=$("startTime").value.split(":").map(Number);$("endTime").value=last?.end==="24:00"?"00:00":last?.end||(h===23?"00:00":`${String(h+1).padStart(2,"0")}:${String(m).padStart(2,"0")}`);
  $("eventColor").value=e?.color||"#6475e8";$("eventNotes").value=e?.notes||"";
  $("deleteBtn").style.display=e?"inline-block":"none";$("backdrop").classList.add("open");$("eventName").focus();
 }
@@ -917,8 +911,6 @@ function closeClearConfirmation(){$("clearConfirmBackdrop").classList.remove("op
 $("clearBtn").onclick=()=>{if(tableEditMode)openClearConfirmation()};
 $("cancelClearBtn").onclick=closeClearConfirmation;
 $("confirmClearBtn").onclick=()=>{if(tableEditMode){events=[];persist()}closeClearConfirmation()};
-$("endTime").addEventListener("input",syncEndTimePicker);
-$("endTimePicker").onchange=()=>{if($("endTimePicker").value)$("endTime").value=$("endTimePicker").value};
 const themeIcons={
  sun:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>',
  moon:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 15.6A8.5 8.5 0 0 1 8.4 3.8 8.5 8.5 0 1 0 20.2 15.6Z"/><path d="M16 3v4m-2-2h4"/></svg>'
