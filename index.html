@@ -244,6 +244,8 @@ body:not(.dark) .event-time{color:#4c5870}
 .modal{width:min(460px,100%);background:var(--panel);color:var(--ink);border-radius:15px;padding:21px;box-shadow:0 20px 60px #0005;max-height:94vh;overflow:auto}
 .modal h2{margin:0 0 15px}.field{margin:12px 0}.field label{display:block;font-weight:650;margin-bottom:6px;color:var(--muted)}
 input,select,textarea{width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--soft);color:var(--ink);font:inherit}
+body.dark #eventName:-webkit-autofill,body.dark #eventName:-webkit-autofill:hover,body.dark #eventName:-webkit-autofill:focus{-webkit-text-fill-color:var(--ink);-webkit-box-shadow:0 0 0 1000px var(--soft) inset;caret-color:var(--ink)}
+body.dark #eventName:autofill{background:var(--soft);color:var(--ink);box-shadow:0 0 0 1000px var(--soft) inset;caret-color:var(--ink)}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.checkline{display:flex;align-items:center;gap:9px;margin:13px 0}.checkline input{width:auto}
 .end-time-hint{display:block;margin-top:5px;color:var(--muted);font-size:11px;line-height:1.35}
 body.dark input[type="time"]::-webkit-calendar-picker-indicator{filter:invert(1)}
