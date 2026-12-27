@@ -344,6 +344,7 @@ body.dark .welcome-credit img{filter:invert(1)}
 
 .editing-hint{font-size:11px;color:var(--muted);margin-left:8px}
 .event-note-popover{position:absolute;left:0;top:calc(100% + 5px);z-index:20;min-width:150px;max-width:230px;padding:9px 11px;border:1px solid color-mix(in srgb,var(--event-color) 65%,white);border-radius:9px;background:#171d2b;color:#f5f6ff;box-shadow:0 8px 24px #0005;white-space:normal;font-size:11px;line-height:1.4;display:none}
+.event.note-open{z-index:8;filter:none}
 .event.note-open .event-note-popover{display:block}
 .event.no-note{cursor:default}
 #editTableBtn.editing{background:#123b32;color:#8df2c8;border-color:#39d6ad;box-shadow:0 0 14px #39d6ad35}
@@ -660,7 +661,7 @@ function render(){
     let timeLabel=document.createElement("small");timeLabel.className="event-time";timeLabel.textContent=ev.start+" – "+ev.end;card.append(timeLabel);
     if(ev.main){let tag=document.createElement("small");tag.className="event-main";tag.textContent="★ Main activity";card.append(tag)}
     if(ev.notes){let note=document.createElement("div");note.className="event-note-popover";note.textContent=ev.notes;card.append(note)}
-    card.onclick=e=>{e.stopPropagation();if(Date.now()<ignoreScheduleClickUntil||ev.quickTaskDone)return;if(ev.quickTask){openModal(ev.id);return}if(quickTaskMode){alert("Quick tasks can only be added to an empty timetable box.");return}if(tableEditMode){openModal(ev.id);return}if(ev.notes){card.classList.toggle("note-open")}else{card.classList.remove("note-open")}};slot.append(card);
+    card.onclick=e=>{e.stopPropagation();if(Date.now()<ignoreScheduleClickUntil||ev.quickTaskDone)return;if(ev.quickTask){openModal(ev.id);return}if(quickTaskMode){alert("Quick tasks can only be added to an empty timetable box.");return}if(tableEditMode){openModal(ev.id);return}const open=ev.notes&&!card.classList.contains("note-open");root.querySelectorAll(".event.note-open").forEach(openCard=>openCard.classList.remove("note-open"));if(open)card.classList.add("note-open")};slot.append(card);
    });root.append(slot);
   });
  }
