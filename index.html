@@ -838,9 +838,13 @@ function renderStudyPage(){
  points.forEach(p=>{svg+=`<circle cx="${xAt(p.d)}" cy="${yAt(p.entered)}" r="3" fill="#6574e8"><title>${p.key}: entered ${p.entered}h</title></circle><circle cx="${xAt(p.d)}" cy="${yAt(p.planned)}" r="3" fill="#21a68a"><title>${p.key}: timetable study tasks ${p.planned.toFixed(1)}h</title></circle>`;
   if(count<=16||p.d%2===1||p.d===count)svg+=`<text x="${xAt(p.d)}" y="${h-12}" text-anchor="middle" fill="var(--muted)" font-size="10">${p.d}</text>`});
  svg+=`</svg>`;$("studyLineChart").innerHTML=svg;
- const loggedPoints=points.filter(point=>point.key>=studyTrackingStart&&Object.prototype.hasOwnProperty.call(studyEntries,point.key));
- const enteredTotal=loggedPoints.reduce((sum,point)=>sum+point.entered,0),plannedTotal=loggedPoints.reduce((sum,point)=>sum+point.planned,0),differenceMinutes=Math.round((plannedTotal-enteredTotal)*60),extra=differenceMinutes<0;
- $("studySummary").innerHTML=`<div class="metric"><div class="muted">Study Hours</div><div class="num">${fmt(Math.round(enteredTotal*60))}</div></div><div class="metric"><div class="muted">Planned time</div><div class="num">${fmt(Math.round(plannedTotal*60))}</div></div><div class="metric ${extra?"extra":"wasted"}"><div class="muted">${extra?"🏆 Extra time":"Wasted time"}</div><div class="num">${fmt(Math.abs(differenceMinutes))}</div></div>`;
+ const todayKey=localISO(new Date()),monthStartKey=`${month}-01`,monthEndKey=`${month}-${String(count).padStart(2,"0")}`;
+ const summaryStartKey=monthStartKey<studyTrackingStart?studyTrackingStart:monthStartKey,summaryEndKey=monthEndKey<todayKey?monthEndKey:todayKey;
+ const summaryPoints=points.filter(point=>point.key>=summaryStartKey&&point.key<=summaryEndKey);
+ const enteredMinutes=summaryPoints.reduce((sum,point)=>sum+Math.round((Number(studyEntries[point.key])||0)*60),0);
+ const plannedMinutes=summaryPoints.reduce((sum,point)=>sum+Math.round(point.planned*60),0);
+ const differenceMinutes=plannedMinutes-enteredMinutes,extra=differenceMinutes<0;
+ $("studySummary").innerHTML=`<div class="metric"><div class="muted">Study Hours</div><div class="num">${fmt(enteredMinutes)}</div></div><div class="metric"><div class="muted">Planned time</div><div class="num">${fmt(plannedMinutes)}</div></div><div class="metric ${extra?"extra":"wasted"}"><div class="muted">${extra?"🏆 Extra time":"Wasted time"}</div><div class="num">${fmt(Math.abs(differenceMinutes))}</div></div>`;
  const selected=$("studyDate").dataset.date;if(selected&&selected.startsWith(month))$("studyEntered").value=studyEntries[selected]??"";
 }
 days.forEach((d,i)=>{let o=document.createElement("option");o.value=i;o.textContent=d;$("eventDay").append(o)});
