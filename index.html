@@ -207,6 +207,7 @@ body:not(.dark) .event-time{color:#4c5870}
 .day-stat strong{display:block;font-size:13px;margin-bottom:3px}
 .study-entry{display:grid;grid-template-columns:1fr 1fr auto;gap:12px;align-items:end}
 .study-entry .field{margin:0}
+.study-duration-fields{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .study-entry button{height:40px}
 .study-summary{display:flex;gap:12px;flex-wrap:wrap;margin-top:12px}
 .study-summary .metric{flex:1;min-width:140px}
@@ -439,10 +440,10 @@ body.dark #editTableBtn.editing{background:#123b32;color:#8df2c8;border-color:#3
  <section id="studyPage" class="hidden">
   <div class="panel section">
    <h2>Study Hours</h2>
-   <p class="muted">Enter your study hours for a date. Compare your entered hours with the study time allocated to <span id="mathsSubjectName">Combined Maths</span>, Physics and Chemistry in that day's timetable.</p>
+   <p class="muted">Enter the hours and minutes you studied on a date. Compare your time with the study time allocated to <span id="mathsSubjectName">Combined Maths</span>, Physics and Chemistry in that day's timetable.</p>
    <div class="study-entry">
     <div class="field study-date-wrap" id="studyDateWrap"><label for="studyDate">Date</label><div class="study-date-control"><input type="text" id="studyDate" readonly aria-label="Selected study date"><button type="button" class="secondary study-calendar-button" id="studyCalendarBtn" aria-label="Choose a date" aria-expanded="false" aria-controls="studyDatePicker"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="M7 3v4M17 3v4M3 10h18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></div><div class="study-start-hint" id="studyStartHint"></div><div class="study-calendar hidden" id="studyDatePicker" role="dialog" aria-label="Choose a study date"><div class="study-calendar-header"><button type="button" class="secondary study-calendar-nav" id="studyCalendarPrev" aria-label="Previous month">‹</button><strong id="studyCalendarTitle"></strong><button type="button" class="secondary study-calendar-nav" id="studyCalendarNext" aria-label="Next month">›</button></div><div class="study-calendar-weekdays" aria-hidden="true"><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span><span>Su</span></div><div class="study-calendar-days" id="studyCalendarDays"></div><div class="study-calendar-hint">Tracking starts December 28, 2026. Earlier dates are unavailable; missing tracked days are red.</div></div></div>
-    <div class="field"><label for="studyEntered">Study hours</label><input type="number" id="studyEntered" min="0" max="24" step="0.25" placeholder="e.g. 4.5" required></div>
+    <div class="study-duration-fields"><div class="field"><label for="studyEnteredHours">Hours</label><input type="number" id="studyEnteredHours" min="0" max="24" step="1" inputmode="numeric" placeholder="0"></div><div class="field"><label for="studyEnteredMinutes">Minutes</label><input type="number" id="studyEnteredMinutes" min="0" max="59" step="1" inputmode="numeric" placeholder="0"></div></div>
     <button class="primary" id="saveStudy">Save study hours</button>
    </div>
    <div class="chart-legend" style="margin-top:18px"><span><i style="background:#6574e8"></i>Studied hours</span><span><i style="background:#21a68a"></i>Study-task time in timetable</span></div>
@@ -757,7 +758,12 @@ let studyEntries={};try{studyEntries=JSON.parse(localStorage.getItem("mySchedule
 const studyTrackingStart="2026-12-28";
 function localISO(date){const y=date.getFullYear(),m=String(date.getMonth()+1).padStart(2,"0"),d=String(date.getDate()).padStart(2,"0");return `${y}-${m}-${d}`}
 function formatStudyDate(dateKey){const [year,month,day]=dateKey.split("-").map(Number);return new Date(year,month-1,day).toLocaleDateString(undefined,{year:"numeric",month:"2-digit",day:"2-digit"})}
-function setStudyDate(dateKey){$("studyDate").dataset.date=dateKey;$("studyDate").value=formatStudyDate(dateKey);$("studyEntered").value=studyEntries[dateKey]??""}
+function studyEntryMinutes(value){const hours=Number(value);return Number.isFinite(hours)?Math.round(hours*60):0}
+function setStudyEntryFields(dateKey){
+ const hasEntry=Object.prototype.hasOwnProperty.call(studyEntries,dateKey),minutes=studyEntryMinutes(studyEntries[dateKey]);
+ $("studyEnteredHours").value=hasEntry?Math.floor(minutes/60):"";$("studyEnteredMinutes").value=hasEntry?minutes%60:"";
+}
+function setStudyDate(dateKey){$("studyDate").dataset.date=dateKey;$("studyDate").value=formatStudyDate(dateKey);setStudyEntryFields(dateKey)}
 let weeklyPlans={};try{weeklyPlans=JSON.parse(localStorage.getItem("myScheduleWeeklyPlans")||"{}")}catch(e){weeklyPlans={}}
 const weeklyPlanStart="2026-12-28",weeklyPlanCount=27;
 let editingWeeklyPlan=null,viewingWeeklyPlan=null;
@@ -795,7 +801,7 @@ function editWeeklyPlanFromDetails(){const week=viewingWeeklyPlan;if(!week)retur
 function canLogStudyDate(dateKey,todayKey=localISO(new Date())){return dateKey>=studyTrackingStart&&dateKey<=todayKey}
 function updateStudyEntryAvailability(){
  const active=canLogStudyDate($("studyDate").dataset.date),today=localISO(new Date());
- $("studyEntered").disabled=!active;$("saveStudy").disabled=!active;
+ $("studyEnteredHours").disabled=!active;$("studyEnteredMinutes").disabled=!active;$("saveStudy").disabled=!active;
  $("studyStartHint").classList.toggle("active",today>=studyTrackingStart);
  $("studyStartHint").textContent=today<studyTrackingStart?"Study-hour tracking begins December 28, 2026.":"Tracking is active. Select a logged or missing past date from the calendar.";
 }
@@ -819,15 +825,17 @@ function selectStudyDate(dateKey){
  setStudyDate(dateKey);updateStudyEntryAvailability();$("studyMonth").value=dateKey.slice(0,7);renderStudyPage();renderStudyCalendar();setStudyCalendarOpen(false);
 }
 function saveStudyEntry(){
- const date=$("studyDate").dataset.date,rawValue=$("studyEntered").value,value=Number(rawValue);
- if(!date||!canLogStudyDate(date)||rawValue.trim()===""||!Number.isFinite(value)||value<0||value>24){alert("Study-hour tracking begins December 28, 2026. Enter study time for an active date between 0 and 24 hours.");return}
+ const date=$("studyDate").dataset.date,hoursInput=$("studyEnteredHours").value.trim(),minutesInput=$("studyEnteredMinutes").value.trim();
+ const hours=hoursInput===""?0:Number(hoursInput),minutes=minutesInput===""?0:Number(minutesInput);
+ if(!date||!canLogStudyDate(date)||hoursInput===""&&minutesInput===""||!Number.isInteger(hours)||!Number.isInteger(minutes)||hours<0||hours>24||minutes<0||minutes>59||hours===24&&minutes>0){alert("Enter whole hours from 0 to 24 and minutes from 0 to 59. At 24 hours, minutes must be 0.");return}
+ const value=(hours*60+minutes)/60;
  studyEntries[date]=value;localStorage.setItem("myScheduleStudyEntries",JSON.stringify(studyEntries));
  $("studyMonth").value=date.slice(0,7);setStudyDate(localISO(new Date()));updateStudyEntryAvailability();setStudyCalendarOpen(false);renderStudyCalendar();renderStudyPage();
 }
 function renderStudyPage(){
  const month=selectedMonth("studyMonth"),count=monthDays(month),[yy,mm]=month.split("-").map(Number),points=[];
  for(let d=1;d<=count;d++){
-  const date=new Date(yy,mm-1,d),key=localISO(date),entered=(studyEntries[key]||0),planned=dayStudyMinutes(weekdayIndex(date))/60;
+  const date=new Date(yy,mm-1,d),key=localISO(date),entered=studyEntryMinutes(studyEntries[key])/60,planned=dayStudyMinutes(weekdayIndex(date))/60;
   points.push({d,entered,planned,key});
  }
  const w=Math.max(680,count*27+55),h=250,left=38,right=14,top=16,bottom=38,plotH=h-top-bottom,maxVal=Math.max(6,...points.map(p=>Math.max(p.entered,p.planned))),max=Math.ceil(maxVal/2)*2||6;
@@ -842,11 +850,11 @@ function renderStudyPage(){
  const todayKey=localISO(new Date()),monthStartKey=`${month}-01`,monthEndKey=`${month}-${String(count).padStart(2,"0")}`;
  const summaryStartKey=monthStartKey<studyTrackingStart?studyTrackingStart:monthStartKey,summaryEndKey=monthEndKey<todayKey?monthEndKey:todayKey;
  const summaryPoints=points.filter(point=>point.key>=summaryStartKey&&point.key<=summaryEndKey);
- const enteredMinutes=summaryPoints.reduce((sum,point)=>sum+Math.round((Number(studyEntries[point.key])||0)*60),0);
+ const enteredMinutes=summaryPoints.reduce((sum,point)=>sum+studyEntryMinutes(studyEntries[point.key]),0);
  const plannedMinutes=summaryPoints.reduce((sum,point)=>sum+Math.round(point.planned*60),0);
  const differenceMinutes=plannedMinutes-enteredMinutes,extra=differenceMinutes<0;
  $("studySummary").innerHTML=`<div class="metric"><div class="muted">Study Hours</div><div class="num">${fmt(enteredMinutes)}</div></div><div class="metric"><div class="muted">Planned time</div><div class="num">${fmt(plannedMinutes)}</div></div><div class="metric ${extra?"extra":"wasted"}"><div class="muted">${extra?"🏆 Extra time":"Wasted time"}</div><div class="num">${fmt(Math.abs(differenceMinutes))}</div></div>`;
- const selected=$("studyDate").dataset.date;if(selected&&selected.startsWith(month))$("studyEntered").value=studyEntries[selected]??"";
+ const selected=$("studyDate").dataset.date;if(selected&&selected.startsWith(month))setStudyEntryFields(selected);
 }
 days.forEach((d,i)=>{let o=document.createElement("option");o.value=i;o.textContent=d;$("eventDay").append(o)});
 function openModal(id=null,day=0,time="08:00"){
